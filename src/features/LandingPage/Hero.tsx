@@ -17,16 +17,16 @@ const Hero = () => {
           <br />
           能同時兼顧程式架構與使用者體驗
         </p>
-        <div className="flex items-center justify-center gap-4 w-full mt-2">
+        <div className="flex flex-wrap items-center justify-center gap-4 w-full mt-2">
           <Link
             href="/#contact"
-            className="flex items-center justify-center flex-1 flex-grow h-[40px] px-4 bg-[#FFFFFF]/90 rounded-sm text-black cursor-pointer md:w-auto md:px-6 md:flex-none md:font-medium"
+            className="flex items-center justify-center flex-auto h-[40px] px-3 whitespace-nowrap bg-[#FFFFFF]/90 rounded-sm text-black cursor-pointer md:w-auto md:px-6 md:flex-none md:font-medium"
           >
             免費聊聊你的需求
           </Link>
           <Link
             href="/#portfolio"
-            className="flex items-center justify-center flex-1 flex-grow h-[40px] px-4 border border-[#F2F2F2] text-white rounded-sm cursor-pointer md:w-auto md:px-6 md:flex-none md:font-medium"
+            className="flex items-center justify-center flex-auto h-[40px] px-3 whitespace-nowrap border border-[#F2F2F2] text-white rounded-sm cursor-pointer md:w-auto md:px-6 md:flex-none md:font-medium"
           >
             看看我做過什麼
           </Link>
