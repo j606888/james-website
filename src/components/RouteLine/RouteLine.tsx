@@ -10,6 +10,8 @@ export type Station = {
   sub?: string;
   href?: string;
   extra?: ReactNode;
+  /** 橫向時佔較寬的位置（例如起站要放按鈕） */
+  wide?: boolean;
 };
 
 type Props = {
@@ -114,7 +116,12 @@ const RouteLine = ({
           s.label
         );
         return (
-          <li key={s.id} data-station data-state={state} className={`relative flex ${layout.item}`}>
+          <li
+            key={s.id}
+            data-station
+            data-state={state}
+            className={`relative flex ${layout.item} ${s.wide ? "md:flex-[2.2]" : ""}`}
+          >
             {i < n - 1 && (
               <span aria-hidden className={`route-seg ${layout.seg}`} data-filled={filled ? "true" : "false"} />
             )}
