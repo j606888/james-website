@@ -50,3 +50,8 @@ test.each(["/projects", "/about"])("%s falls back to the site image", (route) =>
   const og = metaContent(head(readPage(route)), "og:image");
   expect(og && new URL(og).pathname).toBe("/opengraph-image");
 });
+
+test("an unknown project's share image is a 404, not a server error", async () => {
+  const res = await fetch(`${server.url}/projects/does-not-exist/opengraph-image`);
+  expect(res.status).toBe(404);
+});

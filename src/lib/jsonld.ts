@@ -24,22 +24,37 @@ export function personJsonLd() {
   };
 }
 
-/** NT$ amounts in a price line: "NT$2 萬起" → [20000]; "時薪 NT$1,200–2,000" → [1200, 2000]. */
+/**
+ * NT$ amounts in a price line: "NT$2 萬起" → [20000]; "時薪 NT$1,200–2,000" → [1200, 2000];
+ * "NT$1.5 萬起" → [15000]. 萬 applies to the number it follows; in a range like "NT$1–2 萬"
+ * the lower number shares it, but not in "NT$5,000–10 萬" (5,000 is already larger than 10).
+ */
 function amounts(price: string): number[] {
-  const m = price.match(/NT\$\s*([\d,]+)(?:\s*萬)?(?:\s*[–-]\s*([\d,]+))?/);
+  const num = String.raw`([\d,]+(?:\.\d+)?)(\s*萬)?`;
+  const m = price.match(new RegExp(String.raw`NT\$\s*${num}(?:\s*[–-]\s*${num})?`));
   if (!m) return [];
-  const unit = /萬/.test(price) ? 10000 : 1;
-  return [m[1], m[2]].filter(Boolean).map((n) => Number(n.replace(/,/g, "")) * unit);
+  const value = (n: string) => Number(n.replace(/,/g, ""));
+  const [, lo, loWan, hi, hiWan] = m;
+  if (hi === undefined) return [value(lo) * (loWan ? 10000 : 1)];
+  const loUnit = loWan || (hiWan && value(lo) <= value(hi)) ? 10000 : 1;
+  return [value(lo) * loUnit, value(hi) * (hiWan ? 10000 : 1)];
 }
 
 function priceSpecification(service: Service) {
   if (service.price === null) return undefined;
   const [min, max] = amounts(service.price);
   if (!min) throw new Error(`Can't read a price from "${service.price}" (${service.id})`);
-  if (/時薪/.test(service.price)) {
-    return { "@type": "UnitPriceSpecification", minPrice: min, maxPrice: max, priceCurrency: "TWD", unitCode: "HUR" };
-  }
-  return { "@type": "PriceSpecification", minPrice: min, ...(max ? { maxPrice: max } : {}), priceCurrency: "TWD" };
+  const range = { minPrice: min, ...(max ? { maxPrice: max } : {}), priceCurrency: "TWD" };
+  if (/時薪/.test(service.price)) return { "@type": "UnitPriceSpecification", ...range, unitCode: "HUR" };
+  return { "@type": "PriceSpecification", ...range };
+}
+
+/** "NT$20,000+", from the development service's starting price. */
+function priceRange(services: Service[]): string {
+  const dev = services.find((s) => s.id === "dev");
+  const [min] = dev?.price ? amounts(dev.price) : [];
+  if (!min) throw new Error("Can't derive priceRange: the dev service has no readable price");
+  return `NT$${min.toLocaleString("en-US")}+`;
 }
 
 export function professionalServiceJsonLd(services: Service[] = SERVICES) {
@@ -52,7 +67,7 @@ export function professionalServiceJsonLd(services: Service[] = SERVICES) {
     founder: { "@id": PERSON_ID },
     address: TAINAN,
     areaServed: { "@type": "City", name: "台南市" },
-    priceRange: "NT$20,000+",
+    priceRange: priceRange(services),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "服務",

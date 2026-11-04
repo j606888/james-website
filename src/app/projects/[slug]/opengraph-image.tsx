@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { PROJECT_TYPE_LABELS, projects, type ProjectType } from "@/data/projects";
 import { stationCode } from "@/components/LineBars";
 import { getProjectBySlug } from "@/lib/projects";
@@ -23,13 +24,16 @@ export const alt = "作品介紹｜李彥增（丁丁）";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
+// Image routes don't inherit the page's segment config; unknown slugs 404 instead of rendering on demand.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const project = getProjectBySlug((await params).slug);
-  if (!project) throw new Error("unknown project");
+  if (!project) notFound();
   const main = project.types[0];
   const place = project.types.map((t) => PROJECT_TYPE_LABELS[t]).join("・");
   // Pair only the Chinese labels; App and Side project are already Latin.

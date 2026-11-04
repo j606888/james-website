@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { SITE_URL } from "@/lib/seo";
 import { loadOgFont } from "./font";
 
 /** Hex values of the design tokens in globals.css (next/og can't read CSS variables). */
@@ -36,7 +37,7 @@ export type OgCardProps = {
 const NOTO = "Noto Sans TC";
 const LATIN = "Overpass";
 const SIGNATURE = "丁丁｜李彥增";
-const DOMAIN = "hello-world.j606888.com";
+const DOMAIN = new URL(SITE_URL).host;
 
 /** 1200×630 station sign: enamel ground, white plate with a 2px board border, board top band. */
 export function OgCard(p: OgCardProps) {
@@ -149,9 +150,13 @@ export async function renderOgCard(p: OgCardProps): Promise<ImageResponse> {
 }
 
 /** A file under public/ as a data URL, for embedding in the image. */
+/** Formats Satori decodes; anything else fails the build loudly instead of rendering broken. */
+const COVER_MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" };
+
 export async function publicDataUrl(src: string): Promise<string> {
   const buf = await readFile(join(process.cwd(), "public", src));
-  const ext = src.split(".").pop()?.toLowerCase();
-  const mime = ext === "png" ? "image/png" : "image/jpeg";
+  const ext = src.split(".").pop()?.toLowerCase() ?? "";
+  const mime = COVER_MIME[ext];
+  if (!mime) throw new Error(`Share image cover must be PNG or JPEG, got "${src}"`);
   return `data:${mime};base64,${buf.toString("base64")}`;
 }

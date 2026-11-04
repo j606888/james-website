@@ -47,6 +47,31 @@ describe("professionalServiceJsonLd", () => {
     expect(offers[2].priceSpecification).toBeUndefined();
   });
 
+  const withPrice = (id: string, price: string) => SERVICES.map((x) => (x.id === id ? { ...x, price } : x));
+  const specOf = (services: typeof SERVICES, id: string) =>
+    (professionalServiceJsonLd(services) as unknown as { hasOfferCatalog: { itemListElement: Offer[] } })
+      .hasOfferCatalog.itemListElement[services.findIndex((x) => x.id === id)].priceSpecification;
+
+  it("reads decimal 萬 amounts", () => {
+    expect(specOf(withPrice("dev", "NT$1.5 萬起"), "dev")).toMatchObject({ minPrice: 15000 });
+  });
+
+  it("applies 萬 only to the number it follows", () => {
+    expect(specOf(withPrice("dev", "NT$5,000–10 萬"), "dev")).toMatchObject({ minPrice: 5000, maxPrice: 100000 });
+    expect(specOf(withPrice("dev", "NT$1–2 萬"), "dev")).toMatchObject({ minPrice: 10000, maxPrice: 20000 });
+  });
+
+  it("leaves maxPrice out of an hourly price with no upper bound", () => {
+    expect(specOf(withPrice("ai-coaching", "時薪 NT$1,500 起"), "ai-coaching")).not.toHaveProperty("maxPrice");
+  });
+
+  it("derives priceRange from the development service's starting price", () => {
+    expect((professionalServiceJsonLd() as { priceRange: string }).priceRange).toBe("NT$20,000+");
+    expect((professionalServiceJsonLd(withPrice("dev", "NT$3 萬起")) as { priceRange: string }).priceRange).toBe(
+      "NT$30,000+",
+    );
+  });
+
   it("throws when a price can't be read from the copy, instead of publishing a wrong one", () => {
     const changed = SERVICES.map((x) => (x.id === "dev" ? { ...x, price: "面議" } : x));
     expect(() => professionalServiceJsonLd(changed)).toThrow();
