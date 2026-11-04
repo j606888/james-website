@@ -5,7 +5,7 @@ import HowIUseAI from "@/features/Home/HowIUseAI";
 import Process from "@/features/Home/Process";
 import Services from "@/features/Home/Services";
 import TrustBoard from "@/features/Home/TrustBoard";
-import Contact from "@/features/LandingPage/Contact";
+import Contact from "@/features/Home/Contact";
 
 export default function Home() {
   return (
