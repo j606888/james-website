@@ -19,7 +19,7 @@ const CONTENT = [
 
 const Contact = () => {
   return (
-    <div className="relative px-5 py-15 md:py-20 lg:pb-40" id="contact">
+    <div className="relative px-5 py-15 scroll-mt-[80px] md:py-20 lg:pb-40" id="contact">
       <div className="max-w-[1280px] w-full mx-auto">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2 items-center">
