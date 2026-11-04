@@ -12,6 +12,10 @@ export type Station = {
   extra?: ReactNode;
   /** 橫向時佔較寬的位置（例如起站要放按鈕） */
   wide?: boolean;
+  /** 站碼，例如 D01 */
+  code?: string;
+  /** 終點站記號（較大的雙圈） */
+  terminal?: boolean;
 };
 
 type Props = {
@@ -23,7 +27,10 @@ type Props = {
   trackColor?: string;
   /** 站名與說明文字的顏色 class */
   tone?: "on-board" | "on-ground";
+  size?: "md" | "lg";
   className?: string;
+  /** 目前所在站改變時通知（-1＝還沒進站；stations.length＝全部完成） */
+  onActiveChange?: (active: number) => void;
 };
 
 const LAYOUT = {
@@ -38,11 +45,13 @@ const LAYOUT = {
 } as const;
 
 /** 站點記號：done 實心、current 轉乘環（雙圈）、upcoming 空心。狀態用形狀表達，不靠顏色。 */
-const Marker = ({ state }: { state: StationState }) => (
+const Marker = ({ state, terminal = false }: { state: StationState; terminal?: boolean }) => (
   <span
     aria-hidden
     data-marker={state}
-    className="relative z-10 grid size-6 shrink-0 place-items-center rounded-full border-[5px] border-[var(--route)] bg-[var(--marker-bg)] transition-colors duration-300 data-[marker=done]:bg-[var(--route)]"
+    className={`relative z-10 grid shrink-0 place-items-center rounded-full border-[5px] border-[var(--route)] bg-[var(--marker-bg)] transition-colors duration-300 data-[marker=done]:bg-[var(--route)] ${
+      terminal ? "-ml-1 size-8 ring-4 ring-[var(--route)] ring-offset-2 ring-offset-[var(--marker-bg)]" : "size-6"
+    }`}
   >
     <span className="hidden size-2 rounded-full bg-[var(--route)] [[data-marker=current]>&]:block" />
   </span>
@@ -55,12 +64,18 @@ const RouteLine = ({
   color = "var(--color-board)",
   trackColor = "color-mix(in srgb, currentColor 22%, transparent)",
   tone = "on-ground",
+  size = "md",
   className = "",
+  onActiveChange,
 }: Props) => {
   const n = stations.length;
   // 伺服器輸出＝完成狀態（沒有 JS、或 reduced motion 時也維持這樣）
   const [active, setActive] = useState(n);
   const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    onActiveChange?.(active);
+  }, [active, onActiveChange]);
 
   useEffect(() => {
     if (progress !== "scroll") return;
@@ -126,10 +141,13 @@ const RouteLine = ({
             {i < n - 1 && (
               <span aria-hidden className={`route-seg ${layout.seg}`} data-filled={filled ? "true" : "false"} />
             )}
-            <Marker state={state} />
+            <Marker state={state} terminal={s.terminal} />
             <div className={`flex min-w-0 flex-col gap-1 ${layout.body}`}>
-              <span className={`text-lg font-black leading-snug ${labelTone}`}>{label}</span>
-              {s.sub && <span className={`text-[15px] leading-relaxed ${subTone}`}>{s.sub}</span>}
+              <span className={`flex items-baseline gap-3 font-black leading-snug ${labelTone} ${size === "lg" ? "text-2xl md:text-[28px]" : "text-lg"}`}>
+                {label}
+                {s.code && <span className="font-latin text-sm font-semibold text-[var(--route)] opacity-70">{s.code}</span>}
+              </span>
+              {s.sub && <span className={`leading-relaxed ${subTone} ${size === "lg" ? "text-lg" : "text-[15px]"}`}>{s.sub}</span>}
               {s.extra}
             </div>
           </li>

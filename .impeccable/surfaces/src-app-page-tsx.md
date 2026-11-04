@@ -32,6 +32,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 ## Memorable moment
 捲到合作流程時，路線一路畫到「驗收上線」，站點一個個亮起。
 
+## Route adaptations（finish review 後補記）
+- Hero 桌機路線：起站牌＝主按鈕「免費聊聊你的需求」（站碼 D00），接著合作流程七站 D01–D07；「驗收上線」是終點站記號（＝合約的終點「上線」），「保固」以虛線接在終點之後，表示上線後的保固期。合約寫的「起站→七站→終點上線」合併為八站，避免「驗收上線」與「上線」重複。
+- Hero 手機路線：只畫三站（起站牌→「合作流程 7 站」連到 #process→上線），讓手機首屏在一個畫面內看得到主按鈕；完整七站在合作流程區。
+- 作品站碼：主要類型的路線代號（W 網站、A App、S 系統、P Side project）＋作品順序，例如 A01。
+
 ## Unresolved
 - 丁丁照片未到（先用站名縮寫牌）。
 - 各作品截圖未到（沿用 PR 2 占位圖，改成站牌風格）。

@@ -51,9 +51,13 @@ test("process: 7 stations in order with verbatim copy", () => {
   let last = -1;
   for (const line of specItems("合作流程")) {
     const [title, body] = line.split("：");
-    const at = t.indexOf(flat(title) + flat(body));
-    expect(at, title).toBeGreaterThan(last);
-    last = at;
+    // 標題與說明之間可以有站碼（D01…）
+    const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`${esc(flat(title))}(D\\d{2})?${esc(flat(body))}`, "g");
+    re.lastIndex = last + 1;
+    const m = re.exec(t);
+    expect(m, title).not.toBeNull();
+    last = m!.index;
   }
   expect((section.match(/data-station/g) ?? []).length).toBeGreaterThanOrEqual(7);
 });

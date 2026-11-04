@@ -2,7 +2,11 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { submitInquiry, type FormState } from "@/app/actions/inquiry";
+import { withFailureFallback } from "@/lib/inquiry/safeAction";
 import { BUDGETS, HONEYPOT_FIELD, MESSAGE_MAX, PROJECT_TYPES, TIMELINES } from "@/lib/inquiry/schema";
+
+const FIELDS = ["name", "email", "projectType", "budget", "timeline", "message"] as const;
+const safeSubmit = withFailureFallback<FormState>(submitInquiry, FIELDS);
 
 export const SUCCESS_MESSAGE = "收到了！我通常會在 1–2 個工作天內回覆你。";
 export const ERROR_MESSAGE = "送出失敗了，可以直接寄信到 j606888@gmail.com 或用 LINE 找我。";
@@ -21,7 +25,7 @@ const ErrorText = ({ id, text }: { id: string; text?: string }) =>
   ) : null;
 
 const InquiryForm = () => {
-  const [state, action, pending] = useActionState<FormState, FormData>(submitInquiry, { status: "idle" });
+  const [state, action, pending] = useActionState<FormState, FormData>(safeSubmit, { status: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
   const v = state.values ?? {};
   const e = state.errors ?? {};
@@ -83,7 +87,14 @@ const InquiryForm = () => {
               {label}
             </label>
             <div className="relative">
-              <select id={name} name={name} defaultValue={v[name] ?? ""} className={`${field} appearance-none pr-10`}>
+              {/* key：React 19 在 action 後會 reset 表單，select 要重新掛載才會回到使用者選的值 */}
+              <select
+                key={`${name}:${v[name] ?? ""}`}
+                id={name}
+                name={name}
+                defaultValue={v[name] ?? ""}
+                className={`${field} appearance-none pr-10`}
+              >
                 <option value="">請選擇</option>
                 {options.map((o) => (
                   <option key={o} value={o}>

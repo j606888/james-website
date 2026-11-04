@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { LineBadges, LineStripe } from "@/components/LineBars";
+import Arrow from "@/components/Arrow";
+import { LineBadges, StationCode } from "@/components/LineBars";
 import ProjectCover from "@/components/ProjectCover";
 import { getFeaturedProjects } from "@/lib/projects";
 
@@ -14,18 +15,18 @@ const FeaturedProjects = () => {
             <li key={project.slug} className="border-b border-ink/15">
               <Link
                 href={`/projects/${project.slug}`}
-                className="group grid gap-5 py-7 md:grid-cols-[minmax(0,1fr)_320px] md:gap-10 md:py-9"
+                className="group grid gap-5 py-7 md:grid-cols-[minmax(0,1fr)_320px] md:items-start md:gap-10 md:py-9"
               >
-                <div className="flex gap-4 md:gap-6">
-                  <LineStripe types={project.types} />
-                  <div className="flex min-w-0 flex-col gap-3">
-                    <LineBadges types={project.types} />
+                <div className="flex min-w-0 flex-col gap-3">
+                  <div className="flex items-center gap-4">
+                    <StationCode project={project} size="lg" />
                     <h3 className="text-[28px] font-black leading-tight group-hover:underline group-hover:decoration-4 group-hover:underline-offset-8 md:text-[40px]">
                       {project.title}
                     </h3>
-                    <p className="text-lg font-bold">{project.subtitle}</p>
-                    <p className="max-w-[46ch] leading-relaxed text-ink-muted">{project.summary}</p>
                   </div>
+                  <p className="text-lg font-bold">{project.subtitle}</p>
+                  <LineBadges types={project.types} />
+                  <p className="max-w-[46ch] leading-relaxed text-ink-muted">{project.summary}</p>
                 </div>
                 <ProjectCover project={project} sizes="(min-width: 768px) 320px, 100vw" />
               </Link>
@@ -34,9 +35,10 @@ const FeaturedProjects = () => {
         </ul>
         <Link
           href="/projects"
-          className="mt-10 inline-flex h-12 items-center whitespace-nowrap rounded-[3px] bg-board px-5 font-bold text-on-board hover:bg-board-soft"
+          className="mt-10 inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[3px] bg-board px-5 font-bold text-on-board hover:bg-board-soft"
         >
-          看全部作品 →
+          看全部作品
+          <Arrow dir="right" />
         </Link>
       </div>
     </section>

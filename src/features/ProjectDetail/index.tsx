@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { LineBadges, LineStripe } from "@/components/LineBars";
+import Arrow from "@/components/Arrow";
+import { LineBadges, StationCode } from "@/components/LineBars";
 import ProjectCover from "@/components/ProjectCover";
 import type { Project } from "@/data/projects";
 import { EXTERNAL } from "@/features/Navbar/links";
@@ -41,19 +42,20 @@ const ProjectDetail = ({ project, prev, next }: Props) => {
     <main className="bg-ground text-ink">
       <article className="mx-auto flex max-w-[1080px] flex-col gap-12 px-4 pb-24 pt-10 md:px-5 md:pt-16">
         <header className="flex flex-col gap-6">
-          <Link href="/projects" className="self-start font-bold text-ink-muted hover:text-ink">
-            ← 所有作品
+          <Link href="/projects" className="inline-flex items-center gap-2 self-start font-bold text-ink-muted hover:text-ink">
+            <Arrow dir="left" />
+            所有作品
           </Link>
-          <div className="flex gap-5">
-            <LineStripe types={project.types} />
-            <div className="flex min-w-0 flex-col gap-3">
-              <LineBadges types={project.types} />
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-4">
+              <StationCode project={project} size="lg" />
               <h1 className="text-[40px] font-black leading-[1.1] md:text-[64px]">{project.title}</h1>
-              <p className="text-xl font-bold md:text-2xl">{project.subtitle}</p>
             </div>
+            <p className="text-xl font-bold md:text-2xl">{project.subtitle}</p>
+            <LineBadges types={project.types} />
           </div>
           {notice && (
-            <p data-notice className="flex items-start gap-3 rounded-[3px] bg-cta px-4 py-3 font-bold text-board">
+            <p data-notice className="flex items-start gap-3 rounded-[3px] border-2 border-board px-4 py-3 font-bold text-ink">
               <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" className="mt-0.5 shrink-0">
                 <path d="M10 1.5 19 18H1z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
                 <path d="M10 7.5v5M10 14.5v1.5" stroke="currentColor" strokeWidth="2" />
@@ -131,9 +133,10 @@ const ProjectDetail = ({ project, prev, next }: Props) => {
                     key={link.url}
                     href={link.url}
                     {...EXTERNAL}
-                    className="flex h-11 items-center whitespace-nowrap rounded-[3px] border-2 border-board px-4 font-bold hover:bg-board hover:text-on-board"
+                    className="flex h-11 items-center gap-2 whitespace-nowrap rounded-[3px] border-2 border-board px-4 font-bold hover:bg-board hover:text-on-board"
                   >
-                    {link.label} ↗
+                    {link.label}
+                    <Arrow dir="out" />
                   </a>
                 ))}
               </div>
@@ -155,7 +158,7 @@ const ProjectDetail = ({ project, prev, next }: Props) => {
           <nav aria-label="其他作品" className="grid gap-4 border-t-4 border-board pt-6 sm:grid-cols-2">
             {prev && (
               <Link href={`/projects/${prev.slug}`} data-adjacent="prev" className="group flex flex-col gap-1">
-                <span className="font-bold text-ink-muted">← 上一件</span>
+                <span className="inline-flex items-center gap-2 font-bold text-ink-muted"><Arrow dir="left" />上一件</span>
                 <span className="text-xl font-black group-hover:underline group-hover:underline-offset-4">{prev.title}</span>
               </Link>
             )}
@@ -165,7 +168,7 @@ const ProjectDetail = ({ project, prev, next }: Props) => {
                 data-adjacent="next"
                 className="group flex flex-col gap-1 sm:col-start-2 sm:items-end sm:text-right"
               >
-                <span className="font-bold text-ink-muted">下一件 →</span>
+                <span className="inline-flex items-center gap-2 font-bold text-ink-muted">下一件<Arrow dir="right" /></span>
                 <span className="text-xl font-black group-hover:underline group-hover:underline-offset-4">{next.title}</span>
               </Link>
             )}

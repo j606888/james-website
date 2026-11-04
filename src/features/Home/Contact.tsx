@@ -1,12 +1,6 @@
 import { CONTACT, EXTERNAL } from "@/features/Navbar/links";
 import InquiryForm from "./InquiryForm";
 
-const DIRECT = [
-  { label: "Email", value: CONTACT.email, href: `mailto:${CONTACT.email}`, external: false },
-  { label: "Instagram", value: CONTACT.instagram.label, href: CONTACT.instagram.url, external: true },
-  { label: "LINE", value: CONTACT.line.label, href: CONTACT.line.url, external: true },
-];
-
 /** 終點站：需求表單＋直接聯絡。 */
 const Contact = () => {
   return (
@@ -21,24 +15,23 @@ const Contact = () => {
           </div>
           <InquiryForm />
         </div>
-        <aside className="flex flex-col gap-4 lg:pt-28">
+        <aside className="flex flex-col gap-3 lg:pt-28">
           <h3 className="text-xl font-black">也可以直接找我</h3>
-          <ul className="border-t-4 border-board">
-            {DIRECT.map((row) => (
-              <li key={row.label} className="border-b border-ink/15">
-                <a
-                  href={row.href}
-                  {...(row.external ? EXTERNAL : {})}
-                  className="flex items-baseline justify-between gap-4 py-4 font-bold hover:text-line-website"
-                >
-                  <span className="font-latin text-sm font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                    {row.label}
-                  </span>
-                  <span>{row.value}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="text-lg leading-relaxed">
+            寄信到{" "}
+            <a href={`mailto:${CONTACT.email}`} className="font-bold underline decoration-2 underline-offset-4 hover:text-line-website">
+              {CONTACT.email}
+            </a>
+            ，或用{" "}
+            <a href={CONTACT.instagram.url} {...EXTERNAL} className="font-bold underline decoration-2 underline-offset-4 hover:text-line-website">
+              Instagram
+            </a>
+            、
+            <a href={CONTACT.line.url} {...EXTERNAL} className="font-bold underline decoration-2 underline-offset-4 hover:text-line-website">
+              LINE
+            </a>{" "}
+            找我。
+          </p>
         </aside>
       </div>
     </section>
