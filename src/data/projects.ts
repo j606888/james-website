@@ -156,9 +156,9 @@ export const projects: Project[] = [
   },
   {
     slug: 'jinnhorng',
-    title: '晉宏實業',
+    title: '晉弘實業',
     subtitle: '果糖製造商的企業形象網站',
-    client: { name: '晉宏實業', url: 'https://www.jinnhorng.com/', public: true },
+    client: { name: '晉弘實業', url: 'https://www.jinnhorng.com/', public: true },
     types: ['website'],
     year: '2025',
     duration: '約 2–3 個月',
@@ -173,7 +173,7 @@ export const projects: Project[] = [
     tech: ['Next.js', 'Figma'],
     results: ['客戶驗收很滿意'],
     links: [{ label: '網站', url: 'https://www.jinnhorng.com/' }],
-    images: [{ src: '/projects/jinnhorng/cover.jpg', alt: '晉宏實業形象網站首頁' }], // 暫用舊站 port-2.jpg
+    images: [{ src: '/projects/jinnhorng/cover.jpg', alt: '晉弘實業形象網站首頁' }], // 暫用舊站 port-2.jpg
     featured: false,
     needsDemoData: false,
     order: 5,

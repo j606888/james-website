@@ -1,23 +1,32 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
+import { Noto_Sans_TC, Overpass } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "@/features/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 
-const roboto = Roboto({
-  variable: "--font-roboto",
+const notoTC = Noto_Sans_TC({
+  variable: "--font-noto-tc",
+  weight: ["400", "500", "700", "900"],
+  display: "swap",
+  preload: false,
+});
+
+const overpass = Overpass({
+  variable: "--font-overpass",
   subsets: ["latin"],
+  weight: ["400", "600", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hello-world.j606888.com"),
   title: {
-    default: "Lee 李彥增｜接案全端工程師",
-    template: "%s | Lee 李彥增",
+    default: "李彥增（丁丁）｜台南接案工程師",
+    template: "%s｜李彥增（丁丁）",
   },
   description:
-    "台南全端工程師 Lee，用 AI 加速，用一人工作室的預算做出 App 等級的品質。App、網站、後台系統、LINE 機器人，從需求討論、設計到上線一手包辦。",
+    "台南全端工程師丁丁（李彥增），用 AI 加速，用一人工作室的預算做出 App 等級的品質。App、網站、後台系統、LINE 機器人，從需求討論、設計到上線一手包辦。",
 };
 
 export default function RootLayout({
@@ -26,9 +35,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="zh-TW" data-scroll-behavior="smooth">
+    <html
+      lang="zh-Hant-TW"
+      data-scroll-behavior="smooth"
+      className={`${notoTC.variable} ${overpass.variable}`}
+    >
       <body
-        className={`${roboto.variable} antialiased`}
+        className="antialiased"
       >
         <Navbar />
         {children}

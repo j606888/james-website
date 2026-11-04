@@ -33,14 +33,28 @@ const PORT = 3199;
 /** Runs `next start` on a fixed port against the last build. */
 export async function startServer(): Promise<{ url: string; stop: () => Promise<void> }> {
   const url = `http://localhost:${PORT}`;
+  try {
+    await fetch(url);
+    throw new Error(`port ${PORT} is already in use; stop the stale server first`);
+  } catch (e) {
+    if (e instanceof Error && e.message.startsWith("port")) throw e;
+  }
   const child = spawn("npx", ["next", "start", "-p", String(PORT)], { stdio: "ignore" });
-  for (let i = 0; i < 120; i++) {
+  let exited = false;
+  child.once("exit", () => (exited = true));
+  let up = false;
+  for (let i = 0; i < 120 && !exited; i++) {
     try {
       await fetch(url);
+      up = true;
       break;
     } catch {
       await new Promise((r) => setTimeout(r, 250));
     }
+  }
+  if (!up) {
+    child.kill();
+    throw new Error(exited ? "next start exited early" : `next start did not come up on ${url}`);
   }
   return {
     url,

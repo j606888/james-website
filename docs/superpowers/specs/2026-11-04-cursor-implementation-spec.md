@@ -1,4 +1,5 @@
 <!-- Snapshot of Notion page 「給 Cursor 的實作說明」 (https://app.notion.com/p/j606888/Cursor-40e8e87d516b81418c93eb0eb98ba85e), fetched 2026-11-04. Notion is the source of truth. -->
+<!-- 2026-11-04 丁丁確認公司名稱為「晉弘實業」；本快照中的「晉宏」以此為準。 -->
 TITLE: 給 Cursor 的實作說明
 > 這份是交給 Cursor（或任何工程師）的實作說明。內容以上層頁面「個人接案網站改版規劃」為準；遇到衝突以上層頁面為主。標記 🟡 的是需要 Lee 決定的事，實作時先用預設值、不要自行拍板。
 ## 1. 目標與限制

@@ -1,18 +1,43 @@
 @import "tailwindcss";
 
-:root {
-  --background: #000000;
-  --foreground: #ffffff;
+/* 捷運導視世界的 token（見 .impeccable/surfaces/src-app-page-tsx.md 的 OWN-WORLD） */
+@theme {
+  --color-ground: #f3f5f4;
+  --color-board: #15181b;
+  --color-board-soft: #2a2f33;
+  --color-ink: #15181b;
+  --color-ink-muted: #4a5258;
+  --color-on-board: #ffffff;
+  --color-on-board-muted: #b9c0c4;
+  --color-cta: #f8b61c;
+  --color-line-website: #e3002c;
+  --color-line-app: #0070bd;
+  --color-line-system: #008659;
+  --color-line-side: #f8b61c;
+  --font-sans: var(--font-noto-tc), var(--font-overpass), "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-latin: var(--font-overpass), var(--font-noto-tc), sans-serif;
 }
 
-@theme inline {
-  --font-roboto: var(--font-roboto);
+:root {
+  /* body 仍維持深色，等所有頁面換上新世界（PR3 Task 8）再改成 ground */
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-cta);
+  color: var(--color-board);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-cta);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

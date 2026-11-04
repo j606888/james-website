@@ -29,7 +29,7 @@ test("has the five filter tabs", () => {
 });
 
 test("title uses the site template", () => {
-  expect(html).toContain("<title>作品集 | Lee 李彥增</title>");
+  expect(html).toContain("<title>作品集｜李彥增（丁丁）</title>");
 });
 
 test("projects without images show a placeholder", () => {

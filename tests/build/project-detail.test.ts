@@ -14,7 +14,7 @@ const adjacent = (html: string) =>
 test("every project has a detail page with templated title", () => {
   for (const p of projects) {
     const raw = readPage(`projects/${p.slug}`);
-    expect(raw, p.slug).toContain(`<title>${esc(p.title)} | Lee 李彥增</title>`);
+    expect(raw, p.slug).toContain(`<title>${esc(p.title)}｜李彥增（丁丁）</title>`);
   }
 });
 

@@ -66,3 +66,8 @@ test("temporary covers point at moved files", () => {
   for (const p of projects)
     for (const img of p.images) expect(existsSync(join("public", img.src)), img.src).toBe(true);
 });
+
+test("company name is 晉弘實業", () => {
+  expect(bySlug("jinnhorng").title).toBe("晉弘實業");
+  expect(JSON.stringify(projects)).not.toContain("晉宏");
+});

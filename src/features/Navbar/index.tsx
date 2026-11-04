@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 const NAV_LINKS = [
@@ -11,14 +10,7 @@ const Navbar = () => {
     <div className="sticky top-0 z-50 flex items-center px-5 border-b border-[#F2F2F2/50] bg-[#000000]/60 h-[72px] backdrop-blur-[3px]">
       <div className="max-w-[1280px] w-full mx-auto flex items-center justify-between gap-4">
         <Link href="/">
-          <Image
-            src="/logo.svg"
-            alt="James Lee"
-            width={126}
-            height={17}
-            priority
-            className="h-[16px] w-auto md:h-[20px]"
-          />
+          <span className="text-xl font-black text-white md:text-2xl">丁丁</span>
         </Link>
         <nav className="hidden md:flex items-center gap-8 ml-auto mr-4">
           {NAV_LINKS.map((link) => (

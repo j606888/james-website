@@ -16,5 +16,5 @@ test("hero secondary button goes to /projects", () => {
 });
 
 test("footer rendered exactly once", () => {
-  expect(home.match(/Copyright ©/g)).toHaveLength(1);
+  expect(home.match(/© 2026 李彥增（丁丁）/g)).toHaveLength(1);
 });
