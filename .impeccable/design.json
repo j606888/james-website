@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-04T00:00:00+08:00",
+  "title": "Design System: 丁丁｜台南接案工程師",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "琺瑯白 Enamel Ground",
+        "canonical": "#f3f5f4",
+        "tonalRamp": [
+          "#494a49",
+          "#7a7a7a",
+          "#aaacab",
+          "#dbdcdc",
+          "#f5f7f6",
+          "#f8faf9",
+          "#fbfcfc",
+          "#fefefe"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "站牌白 Plate",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#4d4d4d",
+          "#808080",
+          "#b2b2b2",
+          "#e6e6e6",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "board": {
+        "role": "neutral",
+        "displayName": "站牌黑 Station Board",
+        "canonical": "#15181b",
+        "tonalRamp": [
+          "#060708",
+          "#0a0c0e",
+          "#0f1113",
+          "#131618",
+          "#444649",
+          "#7e8082",
+          "#b9babb",
+          "#e8e8e8"
+        ]
+      },
+      "board-soft": {
+        "role": "neutral",
+        "displayName": "站牌深灰 Board Seam",
+        "canonical": "#2a2f33",
+        "tonalRamp": [
+          "#0d0e0f",
+          "#15181a",
+          "#1d2124",
+          "#262a2e",
+          "#55595c",
+          "#8a8d8f",
+          "#bfc1c2",
+          "#eaeaeb"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "墨色 Ink",
+        "canonical": "#15181b",
+        "tonalRamp": [
+          "#060708",
+          "#0a0c0e",
+          "#0f1113",
+          "#131618",
+          "#444649",
+          "#7e8082",
+          "#b9babb",
+          "#e8e8e8"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "次墨色 Ink Muted",
+        "canonical": "#4a5258",
+        "tonalRamp": [
+          "#16191a",
+          "#25292c",
+          "#34393e",
+          "#434a4f",
+          "#6e7579",
+          "#9ba0a3",
+          "#c9cbcd",
+          "#edeeee"
+        ]
+      },
+      "on-board": {
+        "role": "neutral",
+        "displayName": "板上白 On Board",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#4d4d4d",
+          "#808080",
+          "#b2b2b2",
+          "#e6e6e6",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "on-board-muted": {
+        "role": "neutral",
+        "displayName": "板上灰 On Board Muted",
+        "canonical": "#b9c0c4",
+        "tonalRamp": [
+          "#383a3b",
+          "#5c6062",
+          "#828689",
+          "#a6adb0",
+          "#c7cdd0",
+          "#d8dcdf",
+          "#eaeced",
+          "#f8f9f9"
+        ]
+      },
+      "cta": {
+        "role": "primary",
+        "displayName": "導視黃 Wayfinding Yellow",
+        "canonical": "#f8b61c",
+        "tonalRamp": [
+          "#4a3708",
+          "#7c5b0e",
+          "#ae7f14",
+          "#dfa419",
+          "#f9c549",
+          "#fbd782",
+          "#fde9bb",
+          "#fef8e8"
+        ]
+      },
+      "line-website": {
+        "role": "secondary",
+        "displayName": "網站紅 Website Line",
+        "canonical": "#e3002c",
+        "tonalRamp": [
+          "#44000d",
+          "#720016",
+          "#9f001f",
+          "#cc0028",
+          "#e93356",
+          "#f0738b",
+          "#f7b2c0",
+          "#fce6ea"
+        ]
+      },
+      "line-app": {
+        "role": "secondary",
+        "displayName": "App 藍 App Line",
+        "canonical": "#0070bd",
+        "tonalRamp": [
+          "#002239",
+          "#00385e",
+          "#004e84",
+          "#0065aa",
+          "#338dca",
+          "#73b0db",
+          "#b2d4eb",
+          "#e6f1f8"
+        ]
+      },
+      "line-system": {
+        "role": "secondary",
+        "displayName": "系統綠 System Line",
+        "canonical": "#008659",
+        "tonalRamp": [
+          "#00281b",
+          "#00432c",
+          "#005e3e",
+          "#007950",
+          "#339e7a",
+          "#73bca4",
+          "#b2dbcd",
+          "#e6f3ee"
+        ]
+      },
+      "line-side": {
+        "role": "secondary",
+        "displayName": "Side project 黃 Side Line",
+        "canonical": "#f8b61c",
+        "tonalRamp": [
+          "#4a3708",
+          "#7c5b0e",
+          "#ae7f14",
+          "#dfa419",
+          "#f9c549",
+          "#fbd782",
+          "#fde9bb",
+          "#fef8e8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display 主標",
+        "purpose": "只用在 Hero 主標；40→56→72→84px。"
+      },
+      "headline": {
+        "displayName": "Headline 區塊標題",
+        "purpose": "各區塊標題；36→60px。"
+      },
+      "title": {
+        "displayName": "Title 作品名",
+        "purpose": "作品名與詳情頁標題；28→40px（詳情 40→64px）。"
+      },
+      "station": {
+        "displayName": "Station 站名",
+        "purpose": "路線站名、FAQ 問題、Mobile 選單項目。"
+      },
+      "body": {
+        "displayName": "Body 內文",
+        "purpose": "說明文字，限寬 34–46ch／36–40em。"
+      },
+      "figure": {
+        "displayName": "Figure 數字",
+        "purpose": "成績板數字，深色板上為黃色；52→64px。"
+      },
+      "code": {
+        "displayName": "Code 站碼",
+        "purpose": "站碼牌 W/A/S/P＋順序、D00–D07、出口編號。"
+      },
+      "label": {
+        "displayName": "Label 英文副標",
+        "purpose": "中文名稱的英文對照與資料欄名，全大寫拉字距；不當 eyebrow。"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "route-draw",
+        "value": "transform 450ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "路線段依捲動填滿（scaleX／scaleY），全站唯一的動態；reduced-motion 時關閉並顯示完成狀態。"
+      },
+      {
+        "name": "marker-fill",
+        "value": "background-color 300ms",
+        "purpose": "站點由空心轉實心。"
+      },
+      {
+        "name": "route-trigger",
+        "value": "viewport 55%",
+        "purpose": "站點越過視窗 55% 高度即視為到站。"
+      },
+      {
+        "name": "cover-hover",
+        "value": "transform 700ms ease-out, scale 1.02",
+        "purpose": "作品封面 hover 微放大。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA (起站牌)",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "唯一的主要行動：黃底黑字，Hero 上左側掛站碼 D00。",
+      "html": "<a href=\"#\" class=\"ds-btn-cta\"><span class=\"ds-btn-cta-code\">D00</span><span>免費聊聊你的需求</span></a>",
+      "css": ".ds-btn-cta{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 20px;border-radius:4px;background:var(--color-cta,#f8b61c);color:var(--color-board,#15181b);text-decoration:none;white-space:nowrap;transition:filter .15s;font-family: var(--font-sans, 'Noto Sans TC', sans-serif);} .ds-btn-cta span:last-child{font-size:18px;font-weight:900;} .ds-btn-cta-code{font-family: var(--font-latin, Overpass, sans-serif);font-size:14px;font-weight:800;} .ds-btn-cta:hover{filter:brightness(.95);} .ds-btn-cta:focus-visible{outline:3px solid var(--color-cta,#f8b61c);outline-offset:3px;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "2px 站牌黑框的次要行動，hover 反轉成黑底白字。",
+      "html": "<a href=\"#\" class=\"ds-btn-secondary\">看看我做過什麼</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;height:44px;padding:0 16px;border:2px solid var(--color-board,#15181b);border-radius:3px;color:var(--color-ink,#15181b);background:transparent;font-size:15px;font-weight:700;text-decoration:none;font-family: var(--font-sans, 'Noto Sans TC', sans-serif);} .ds-btn-secondary:hover{background:var(--color-board,#15181b);color:var(--color-on-board,#fff);} .ds-btn-secondary:focus-visible{outline:3px solid var(--color-cta,#f8b61c);outline-offset:3px;}"
+    },
+    {
+      "name": "Board Button",
+      "kind": "button",
+      "refersTo": "button-board",
+      "description": "深色站牌按鈕，附 SVG 方向箭頭。",
+      "html": "<a href=\"#\" class=\"ds-btn-board\">看全部作品 <svg aria-hidden=\"true\" width=\"1em\" height=\"1em\" viewBox=\"0 0 20 20\"><path d=\"M2 10h15M11 4l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-btn-board{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:3px;background:var(--color-board,#15181b);color:var(--color-on-board,#fff);font-weight:700;text-decoration:none;font-family: var(--font-sans, 'Noto Sans TC', sans-serif);} .ds-btn-board:hover{background:var(--color-board-soft,#2a2f33);} .ds-btn-board:focus-visible{outline:3px solid var(--color-cta,#f8b61c);outline-offset:3px;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "白底 2px 黑框輸入框，焦點為黃色外框。",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">稱呼</span><input class=\"ds-input\" placeholder=\"怎麼稱呼你\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font-family: var(--font-sans, 'Noto Sans TC', sans-serif);} .ds-field-label{font-size:16px;font-weight:900;color:var(--color-ink,#15181b);} .ds-input{width:100%;padding:12px;border:2px solid var(--color-board,#15181b);border-radius:3px;background:#fff;color:var(--color-ink,#15181b);font-size:16px;font-family:inherit;} .ds-input::placeholder{color:rgba(74,82,88,.7);} .ds-input:focus{outline:none;} .ds-input:focus-visible{outline:3px solid var(--color-cta,#f8b61c);outline-offset:2px;}"
+    },
+    {
+      "name": "Navigation Board",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "站體頂部深色導覽板：站名牌、連結、黃色 CTA。",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-name\" href=\"#\"><span>丁丁</span><small>Dingding</small></a><nav class=\"ds-nav-links\"><a href=\"#\">作品</a><a href=\"#\">服務</a><a href=\"#\">關於我</a></nav><a class=\"ds-nav-cta\" href=\"#\">免費聊聊你的需求</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;height:72px;padding:0 20px;background:var(--color-board,#15181b);color:var(--color-on-board,#fff);font-family: var(--font-sans, 'Noto Sans TC', sans-serif);} .ds-nav-name{display:flex;flex-direction:column;line-height:1;color:inherit;text-decoration:none;} .ds-nav-name span{font-size:24px;font-weight:900;letter-spacing:.04em;} .ds-nav-name small{margin-top:4px;font-family: var(--font-latin, Overpass, sans-serif);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--color-on-board-muted,#b9c0c4);} .ds-nav-links{margin-left:auto;display:flex;gap:28px;} .ds-nav-links a{font-size:17px;font-weight:700;color:var(--color-on-board-muted,#b9c0c4);text-decoration:none;transition:color .15s;} .ds-nav-links a:hover{color:var(--color-on-board,#fff);} .ds-nav-cta{display:flex;align-items:center;height:40px;padding:0 16px;border-radius:3px;background:var(--color-cta,#f8b61c);color:var(--color-board,#15181b);font-weight:700;text-decoration:none;white-space:nowrap;} .ds-nav-cta:hover{filter:brightness(.95);} .ds-nav a:focus-visible{outline:3px solid var(--color-cta,#f8b61c);outline-offset:3px;}"
+    },
+    {
+      "name": "Line Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "作品類型篩選：路線色圓點＋類型名，選取時反轉為黑底。",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-dot\" style=\"background:#0070bd\"></span>App</button><button class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-dot\" style=\"background:#e3002c\"></span>網站</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap;} .ds-chip{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:2px solid var(--color-board,#15181b);border-radius:3px;background:transparent;color:var(--color-ink,#15181b);font-weight:700;cursor:pointer;transition:background .15s,color .15s;font-family: var(--font-sans, 'Noto Sans TC', sans-serif);} .ds-chip[aria-pressed=true]{background:var(--color-board,#15181b);color:var(--color-on-board,#fff);} .ds-chip[aria-pressed=true] .ds-dot{box-shadow:0 0 0 2px var(--color-board,#15181b),0 0 0 4px #fff;} .ds-chip:hover{background:var(--color-board,#15181b);color:#fff;} .ds-chip:focus-visible{outline:3px solid var(--color-cta,#f8b61c);outline-offset:3px;} .ds-dot{width:16px;height:16px;border-radius:9999px;}"
+    },
+    {
+      "name": "Station Code",
+      "kind": "custom",
+      "refersTo": "station-code",
+      "description": "作品站碼牌：主要類型的路線色底＋W/A/S/P＋順序；P 線黃底黑字。",
+      "html": "<div class=\"ds-codes\"><span class=\"ds-code\" style=\"background:#e3002c\">W03</span><span class=\"ds-code\" style=\"background:#0070bd\">A01</span><span class=\"ds-code\" style=\"background:#008659\">S02</span><span class=\"ds-code ds-code-p\">P08</span></div>",
+      "css": ".ds-codes{display:flex;gap:8px;} .ds-code{display:inline-flex;align-items:center;justify-content:center;height:36px;min-width:48px;padding:0 8px;border-radius:4px;color:#fff;font-family: var(--font-latin, Overpass, sans-serif);font-size:18px;font-weight:800;line-height:1;} .ds-code-p{background:var(--color-line-side,#f8b61c);color:var(--color-board,#15181b);}"
+    },
+    {
+      "name": "Route Line",
+      "kind": "custom",
+      "refersTo": "route-line",
+      "description": "招牌元件：粗路線串起站點，狀態用形狀（實心已過、轉乘環目前、空心未到、雙圈終點）。",
+      "html": "<ol class=\"ds-route\"><li class=\"ds-st done\"><i></i><b>需求討論</b><em>D02</em></li><li class=\"ds-st current\"><i></i><b>報價</b><em>D03</em></li><li class=\"ds-st\"><i></i><b>設計</b><em>D04</em></li><li class=\"ds-st terminal\"><i></i><b>驗收上線</b><em>D06</em></li></ol>",
+      "css": ".ds-route{list-style:none;margin:0;padding:0;display:flex;--route:#15181b;font-family: var(--font-sans, 'Noto Sans TC', sans-serif);} .ds-st{position:relative;flex:1;display:flex;flex-direction:column;gap:8px;padding-right:16px;} .ds-st::before{content:'';position:absolute;left:12px;top:10px;height:4px;width:100%;background:rgba(21,24,27,.22);} .ds-st.done::before{background:var(--route);} .ds-st:last-child::before{display:none;} .ds-st i{position:relative;z-index:1;box-sizing:border-box;width:24px;height:24px;border-radius:9999px;border:5px solid var(--route);background:#f3f5f4;display:grid;place-items:center;} .ds-st.done i{background:var(--route);} .ds-st.current i::after{content:'';width:8px;height:8px;border-radius:9999px;background:var(--route);} .ds-st.terminal i{width:32px;height:32px;margin-left:-4px;margin-top:-4px;outline:4px solid var(--route);outline-offset:2px;} .ds-st b{font-size:18px;font-weight:900;color:#15181b;} .ds-st em{font-style:normal;font-family: var(--font-latin, Overpass, sans-serif);font-size:12px;font-weight:600;color:#4a5258;} .ds-st:hover b{text-decoration:underline;text-underline-offset:4px;}"
+    },
+    {
+      "name": "Placeholder Plate",
+      "kind": "card",
+      "refersTo": "placeholder-plate",
+      "description": "沒有截圖時的淺色琺瑯站牌，909:300，頂部路線色帶。",
+      "html": "<div class=\"ds-plate\" aria-hidden=\"true\"><div class=\"ds-plate-band\"><span style=\"background:#0070bd\"></span><span style=\"background:#f8b61c\"></span></div><div class=\"ds-plate-foot\"><span class=\"ds-plate-code\">A01</span><span class=\"ds-plate-note\">截圖整理中</span></div></div>",
+      "css": ".ds-plate{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:909/300;width:100%;max-width:420px;overflow:hidden;border-radius:4px;border:2px solid rgba(21,24,27,.15);background:#fff;font-family: var(--font-sans, 'Noto Sans TC', sans-serif);} .ds-plate-band{display:flex;height:8px;} .ds-plate-band span{flex:1;} .ds-plate-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 20px 16px;} .ds-plate-code{font-family: var(--font-latin, Overpass, sans-serif);font-size:30px;font-weight:800;color:rgba(21,24,27,.25);} .ds-plate-note{font-size:14px;font-weight:700;color:#4a5258;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "白天的站體",
+    "overview": "整個網站是一座白天的捷運／公路站體，借的是高捷與公路導視的語彙，不是北捷。底是冷白琺瑯，資訊印在深色站牌板上，導覽列是站體頂部那塊深色板。合作流程是一條路線：點子是起站、上線是終點。內容直接印在連續的板面上，用粗橫線與細分隔線切段，不裝進一張張卡片。\n\n密度偏低、字很大、對比很硬。中文用最粗的黑體當站名，英文和數字用公路標誌字 Overpass 當副標與站碼，整體像一塊雙語站牌。顏色極度節制：板面只有琺瑯白、站牌黑、一個黃色行動色；四條路線色只用來標示作品類型。全站唯一的動態是路線依捲動一筆畫出。\n\n刻意拒絕的：卡片陰影、漸層、毛玻璃、黑底程式碼的工程師作品集語彙，以及「大頭照＋三張服務卡片＋作品格線」的接案範本。",
+    "keyCharacteristics": [
+      "冷白琺瑯底＋深色站牌板，兩種板面交替成全站節奏。",
+      "四條路線色＝四種作品類型，只出現在路線、站點、站碼與類型圓點。",
+      "黃色是唯一的行動色：主按鈕、起站牌、出口牌、焦點框。",
+      "站碼系統：作品用 W／A／S／P＋順序，合作流程用 D00–D07。",
+      "狀態用形狀表達，不靠顏色。",
+      "完全扁平：無陰影、無漸層、無玻璃；層次靠板面顏色與粗框線。"
+    ],
+    "rules": [
+      {
+        "name": "The Line Colour Rule",
+        "body": "四條路線色只用在路線、站點、站碼牌、類型圓點與占位封面的路線色帶。它們不是強調色、不是狀態色，不拿來做 hover、錯誤或裝飾。",
+        "section": "colors"
+      },
+      {
+        "name": "The One Yellow Rule",
+        "body": "黃色代表「往這裡走」：一個畫面的主要行動只有一個黃色按鈕。在深色板上，黃色也可以點亮數字與連結，但不在琺瑯底上當大面積色塊（Contact 區頂部 8px 黃線是終點站的唯一例外）。",
+        "section": "colors"
+      },
+      {
+        "name": "The Bilingual Sign Rule",
+        "body": "大寫、拉字距的 Overpass 只能當中文名稱的英文對照（同一塊牌上、緊鄰中文），或資料列的欄名。它不能單獨浮在標題上方當引言小標。",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Families Rule",
+        "body": "中文一律 Noto Sans TC；Overpass 只負責拉丁字、數字、站碼。不引入第三套字。",
+        "section": "typography"
+      },
+      {
+        "name": "The Enamel Rule",
+        "body": "站牌是印出來的琺瑯板，不會浮起來。需要強調就換成深色板或加粗框，不加陰影。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** 讓頁面在琺瑯白（#f3f5f4）與站牌黑（#15181b）兩種板面之間交替，區塊間距固定 80px／112px。",
+      "**Do** 每個作品都掛站碼牌，類型用路線色圓點標示；每個數字都附上出處作品連結。",
+      "**Do** 用形狀表達狀態：實心＝已過、轉乘環＝目前、空心＝未到、雙圈＝終點。",
+      "**Do** 讓路線一筆畫成為唯一的動態；沒有 JS 或減少動態時顯示完成狀態。",
+      "**Do** 方向一律用 `Arrow` SVG（right／left／out），2.5px 方頭線條。",
+      "**Do** 沒有截圖時用 909:300 的淺色琺瑯占位牌，不用灰框或假截圖。"
+    ],
+    "donts": [
+      "**Don't** 使用卡片陰影、漸層、毛玻璃或浮起的卡片盒子。",
+      "**Don't** 把路線色拿去做強調、hover、錯誤狀態或裝飾。",
+      "**Don't** 在標題上方放大寫小標（eyebrow／kicker）；大寫 Overpass 只能當中文名稱的英文對照。",
+      "**Don't** 用側邊色條（左側粗邊線）標示重點。",
+      "**Don't** 用文字字元或 emoji 當圖示（→、✓ 等），改用 SVG。",
+      "**Don't** 做黑底程式碼、終端機風格的工程師作品集，也不要「大頭照＋三張服務卡＋作品格線」的接案範本。",
+      "**Don't** 引入北捷專屬的線名或識別；語彙偏高捷與公路導視。"
+    ]
+  }
+}
