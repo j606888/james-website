@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { isSpam, validateInquiry } from "./schema";
+import { HONEYPOT_FIELD, isSpam, validateInquiry } from "./schema";
 
 const good = {
   name: "  王小明 ",
@@ -65,7 +65,11 @@ test("valid input is trimmed", () => {
 });
 
 test("honeypot", () => {
-  expect(isSpam({ company_website: "http://spam" })).toBe(true);
-  expect(isSpam({ company_website: "" })).toBe(false);
+  expect(isSpam({ [HONEYPOT_FIELD]: "http://spam" })).toBe(true);
+  expect(isSpam({ [HONEYPOT_FIELD]: "" })).toBe(false);
   expect(isSpam({})).toBe(false);
+});
+
+test("honeypot name won't attract browser or password-manager autofill", () => {
+  expect(HONEYPOT_FIELD).not.toMatch(/company|organi[sz]ation|website|url|name|mail|phone|tel|address|city|zip/i);
 });

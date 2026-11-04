@@ -134,7 +134,7 @@ const InquiryForm = () => {
       </div>
       {/* 給機器人的陷阱欄位：人看不到也不會用 Tab 跳進來 */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor={HONEYPOT_FIELD}>公司網站</label>
+        <label htmlFor={HONEYPOT_FIELD}>請勿填寫</label>
         <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       {state.status === "error" && (

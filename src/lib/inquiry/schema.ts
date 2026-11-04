@@ -4,7 +4,7 @@ export const PROJECT_TYPES = ["網站", "App", "後台系統", "LINE 機器人",
 export const BUDGETS = ["NT$2–5 萬", "5–10 萬", "10 萬以上", "還不確定"] as const;
 export const TIMELINES = ["1 個月內", "1–3 個月", "不急"] as const;
 
-export const HONEYPOT_FIELD = "company_website";
+export const HONEYPOT_FIELD = "hp_x7";
 export const MESSAGE_MAX = 5000;
 export const NAME_MAX = 100;
 

@@ -28,7 +28,7 @@ test("contact section has a form with the spec's fields", () => {
 });
 
 test("honeypot is present but hidden from people", () => {
-  const hp = form.match(/<input[^>]*name="company_website"[^>]*>/)?.[0] ?? "";
+  const hp = form.match(/<input[^>]*name="hp_x7"[^>]*>/)?.[0] ?? "";
   expect(hp).toContain('tabindex="-1"');
   expect(hp.toLowerCase()).toContain('autocomplete="off"');
 });
