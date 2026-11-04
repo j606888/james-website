@@ -40,7 +40,7 @@ const Hero = () => {
             <div className="flex flex-col gap-6">
               <h1 className="text-[40px] font-black leading-[1.08] tracking-[-0.01em] sm:text-[56px] md:text-[72px] lg:text-[84px]">
                 {HERO.title.split("？").map((part, i, arr) => (
-                  <span key={i} className="block">
+                  <span key={i} className="block text-balance">
                     {part}
                     {i < arr.length - 1 ? "？" : ""}
                   </span>
@@ -91,23 +91,24 @@ const Hero = () => {
                 </li>
               ))}
             </ol>
-            <ol aria-label="合作流程" className="relative flex flex-col gap-8 md:hidden">
-              <span aria-hidden className="absolute bottom-4 left-[10px] top-6 w-1.5 bg-board" />
-              <li className="relative flex flex-col gap-2">
-                <StartPlate />
-                <span className="text-sm font-bold text-ink-muted">你的點子</span>
-              </li>
-              <li className="relative flex items-center gap-4">
-                <Mark />
-                <a href="#process" className="text-lg font-black underline decoration-2 underline-offset-4">
-                  合作流程 {PROCESS_STEPS.length} 站
-                </a>
-              </li>
-              <li className="relative flex items-center gap-4">
-                <Mark terminal />
-                <span className="text-lg font-black">上線</span>
-              </li>
-            </ol>
+            <div className="flex flex-col md:hidden">
+              <span className="pb-2 text-sm font-bold text-ink-muted">你的點子</span>
+              <StartPlate />
+              {/* 路線從起站牌下緣開始，不壓到任何文字 */}
+              <ol aria-label="合作流程" className="relative flex flex-col">
+                <span aria-hidden className="absolute bottom-4 left-[9px] top-0 w-1.5 bg-board" />
+                <li className="relative flex items-center gap-4 pt-7">
+                  <Mark />
+                  <a href="#process" className="text-lg font-black underline decoration-2 underline-offset-4">
+                    合作流程 {PROCESS_STEPS.length} 站
+                  </a>
+                </li>
+                <li className="relative flex items-center gap-4 pt-7">
+                  <Mark terminal />
+                  <span className="text-lg font-black">上線</span>
+                </li>
+              </ol>
+            </div>
           </div>
         </div>
       </div>
