@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { projects } from "@/data/projects";
+import ProjectDetail from "@/features/ProjectDetail";
+import { getAdjacentProjects, getProjectBySlug } from "@/lib/projects";
+
+type Params = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const project = getProjectBySlug((await params).slug);
+  if (!project) return {};
+  return { title: project.title, description: project.summary };
+}
+
+export default async function ProjectPage({ params }: Params) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+  if (!project) notFound();
+  const { prev, next } = getAdjacentProjects(slug);
+  return <ProjectDetail project={project} prev={prev} next={next} />;
+}

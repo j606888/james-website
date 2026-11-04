@@ -13,6 +13,16 @@ export function markup(html: string): string {
   return html.replace(/<script\b[\s\S]*?<\/script>/g, "");
 }
 
+/** Escapes text the way React does in rendered HTML, for comparing data strings with markup. */
+export function esc(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;");
+}
+
 /** All <a ...>...</a> elements in the HTML. */
 export function anchors(html: string): string[] {
   return html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
