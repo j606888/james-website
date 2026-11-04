@@ -17,7 +17,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return {};
-  return pageMetadata({ title: project.title, description: project.summary, path: `/projects/${slug}` });
+  return pageMetadata({
+    title: project.title,
+    description: project.summary,
+    path: `/projects/${slug}`,
+    image: { url: `/projects/${slug}/opengraph-image`, alt: `${project.title}：${project.subtitle}` },
+  });
 }
 
 export default async function ProjectPage({ params }: Params) {

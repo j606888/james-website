@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createServer } from "node:net";
 
 /** Reads the statically generated HTML for a route from the last `yarn build`. */
 export function readPage(route: string): string {
@@ -28,18 +29,23 @@ export function anchors(html: string): string[] {
   return html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
 }
 
-const PORT = 3199;
+/** A port the OS says is free right now (test files run in parallel, so each server needs its own). */
+function freePort(): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const srv = createServer();
+    srv.once("error", reject);
+    srv.listen(0, () => {
+      const { port } = srv.address() as { port: number };
+      srv.close(() => resolve(port));
+    });
+  });
+}
 
-/** Runs `next start` on a fixed port against the last build. */
+/** Runs `next start` on a free port against the last build. */
 export async function startServer(): Promise<{ url: string; stop: () => Promise<void> }> {
-  const url = `http://localhost:${PORT}`;
-  try {
-    await fetch(url);
-    throw new Error(`port ${PORT} is already in use; stop the stale server first`);
-  } catch (e) {
-    if (e instanceof Error && e.message.startsWith("port")) throw e;
-  }
-  const child = spawn("npx", ["next", "start", "-p", String(PORT)], { stdio: "ignore" });
+  const port = await freePort();
+  const url = `http://localhost:${port}`;
+  const child = spawn("npx", ["next", "start", "-p", String(port)], { stdio: "ignore" });
   let exited = false;
   child.once("exit", () => (exited = true));
   let up = false;
