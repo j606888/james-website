@@ -65,3 +65,23 @@ export async function startServer(): Promise<{ url: string; stop: () => Promise<
       }),
   };
 }
+
+/** The <head> element of a rendered page. */
+export function head(html: string): string {
+  return html.match(/<head\b[\s\S]*?<\/head>/)?.[0] ?? "";
+}
+
+/** content of <meta property|name="key">, regardless of attribute order; undefined if absent. */
+export function metaContent(html: string, key: string): string | undefined {
+  for (const tag of html.match(/<meta\b[^>]*>/g) ?? []) {
+    const k = tag.match(/\b(?:property|name)="([^"]*)"/)?.[1];
+    if (k === key) return tag.match(/\bcontent="([^"]*)"/)?.[1];
+  }
+  return undefined;
+}
+
+/** href of <link rel="canonical">, regardless of attribute order. */
+export function canonical(html: string): string | undefined {
+  const tag = (html.match(/<link\b[^>]*>/g) ?? []).find((t) => /\brel="canonical"/.test(t));
+  return tag?.match(/\bhref="([^"]*)"/)?.[1];
+}

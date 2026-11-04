@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { projects } from "@/data/projects";
@@ -6,10 +7,11 @@ import FilterTabs from "@/features/Projects/FilterTabs";
 import ProjectGrid from "@/features/Projects/ProjectGrid";
 import ProjectsBrowser from "@/features/Projects/ProjectsBrowser";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "作品集",
   description: "丁丁做過的網站、App、後台系統與 side project。",
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

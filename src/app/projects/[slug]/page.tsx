@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 import ProjectDetail from "@/features/ProjectDetail";
+import { pageMetadata } from "@/lib/seo";
 import { getAdjacentProjects, getProjectBySlug } from "@/lib/projects";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -13,9 +14,10 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const project = getProjectBySlug((await params).slug);
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary };
+  return pageMetadata({ title: project.title, description: project.summary, path: `/projects/${slug}` });
 }
 
 export default async function ProjectPage({ params }: Params) {

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "@/features/Navbar";
 import SiteFooter from "@/components/SiteFooter";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
 const notoTC = Noto_Sans_TC({
   variable: "--font-noto-tc",
@@ -20,13 +21,12 @@ const overpass = Overpass({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hello-world.j606888.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "李彥增（丁丁）｜台南接案工程師",
-    template: "%s｜李彥增（丁丁）",
+    default: SITE_TITLE,
+    template: `%s｜${SITE_NAME}`,
   },
-  description:
-    "台南全端工程師丁丁（李彥增），用 AI 加速，用一人工作室的預算做出 App 等級的品質。App、網站、後台系統、LINE 機器人，從需求討論、設計到上線一手包辦。",
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({
