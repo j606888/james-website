@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 import ProjectDetail from "@/features/ProjectDetail";
 import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { projectJsonLd } from "@/lib/jsonld";
 import { getAdjacentProjects, getProjectBySlug } from "@/lib/projects";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -30,5 +32,10 @@ export default async function ProjectPage({ params }: Params) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
   const { prev, next } = getAdjacentProjects(slug);
-  return <ProjectDetail project={project} prev={prev} next={next} />;
+  return (
+    <>
+      <JsonLd data={{ "@context": "https://schema.org", ...projectJsonLd(project) }} />
+      <ProjectDetail project={project} prev={prev} next={next} />
+    </>
+  );
 }
