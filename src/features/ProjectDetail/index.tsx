@@ -1,23 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { LineBadges, LineStripe } from "@/components/LineBars";
 import ProjectCover from "@/components/ProjectCover";
-import { PROJECT_TYPE_LABELS, type Project } from "@/data/projects";
-
-const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" } as const;
+import type { Project } from "@/data/projects";
+import { EXTERNAL } from "@/features/Navbar/links";
+import { visibleClient } from "./visibleClient";
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="flex flex-col gap-3">
-    <h2 className="text-lg font-semibold text-[#F2F2F2] md:text-xl">{title}</h2>
-    {children}
+  <section className="grid gap-4 border-t border-ink/15 pt-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10">
+    <h2 className="text-xl font-black md:text-2xl">{title}</h2>
+    <div>{children}</div>
   </section>
 );
 
 const BulletList = ({ items }: { items: string[] }) => (
-  <ul className="flex flex-col gap-2 text-[#C2C2C2] leading-[160%] md:text-lg">
+  <ul className="flex flex-col gap-3 text-lg leading-relaxed">
     {items.map((item) => (
       <li key={item} className="flex gap-3">
-        <span aria-hidden className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#FB923C]" />
+        <span aria-hidden className="mt-[0.55em] size-2.5 shrink-0 rounded-full border-[3px] border-board" />
         <span>{item}</span>
       </li>
     ))}
@@ -26,50 +27,46 @@ const BulletList = ({ items }: { items: string[] }) => (
 
 const Meta = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="flex flex-col gap-1">
-    <dt className="text-sm text-[#A1A1A1]">{label}</dt>
-    <dd className="text-[#F2F2F2]">{children}</dd>
+    <dt className="text-sm font-bold text-ink-muted">{label}</dt>
+    <dd className="text-lg font-bold">{children}</dd>
   </div>
 );
 
 type Props = { project: Project; prev: Project | null; next: Project | null };
 
 const ProjectDetail = ({ project, prev, next }: Props) => {
-  const { client, year, duration, testimonials, links, notice } = project;
+  const { year, duration, testimonials, links, notice } = project;
+  const client = visibleClient(project);
   return (
-    <main className="px-5 pt-10 pb-20 md:pt-16">
-      <article className="max-w-[880px] w-full mx-auto flex flex-col gap-10">
-        <div className="flex flex-col gap-4">
-          <Link href="/projects" className="self-start text-sm text-[#A1A1A1] hover:text-[#F2F2F2]">
+    <main className="bg-ground text-ink">
+      <article className="mx-auto flex max-w-[1080px] flex-col gap-12 px-4 pb-24 pt-10 md:px-5 md:pt-16">
+        <header className="flex flex-col gap-6">
+          <Link href="/projects" className="self-start font-bold text-ink-muted hover:text-ink">
             ← 所有作品
           </Link>
-          <div className="flex flex-wrap gap-2">
-            {project.types.map((type) => (
-              <span
-                key={type}
-                className="bg-[#3F3F3F]/60 text-[#F2F2F2] text-xs rounded-sm h-[24px] px-2 flex items-center"
-              >
-                {PROJECT_TYPE_LABELS[type]}
-              </span>
-            ))}
+          <div className="flex gap-5">
+            <LineStripe types={project.types} />
+            <div className="flex min-w-0 flex-col gap-3">
+              <LineBadges types={project.types} />
+              <h1 className="text-[40px] font-black leading-[1.1] md:text-[64px]">{project.title}</h1>
+              <p className="text-xl font-bold md:text-2xl">{project.subtitle}</p>
+            </div>
           </div>
-          <h1 className="text-[28px] font-semibold text-[#F2F2F2] leading-tight md:text-[40px]">
-            {project.title}
-          </h1>
-          <p className="text-lg text-[#C2C2C2] md:text-xl">{project.subtitle}</p>
           {notice && (
-            <p
-              data-notice
-              className="border-l-4 border-[#FB923C] bg-[#FB923C]/10 px-4 py-3 text-[#F2F2F2] rounded-r-sm"
-            >
-              {notice}
+            <p data-notice className="flex items-start gap-3 rounded-[3px] bg-cta px-4 py-3 font-bold text-board">
+              <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" className="mt-0.5 shrink-0">
+                <path d="M10 1.5 19 18H1z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                <path d="M10 7.5v5M10 14.5v1.5" stroke="currentColor" strokeWidth="2" />
+              </svg>
+              <span>{notice}</span>
             </p>
           )}
           {(client || year || duration) && (
-            <dl className="grid gap-4 pt-2 sm:grid-cols-3">
+            <dl className="grid gap-6 border-t-4 border-board pt-5 sm:grid-cols-3">
               {client && (
                 <Meta label="客戶">
                   {client.url ? (
-                    <a href={client.url} {...EXTERNAL} className="underline underline-offset-4 hover:text-[#FB923C]">
+                    <a href={client.url} {...EXTERNAL} className="underline decoration-2 underline-offset-4 hover:text-line-website">
                       {client.name}
                     </a>
                   ) : (
@@ -81,97 +78,95 @@ const ProjectDetail = ({ project, prev, next }: Props) => {
               {duration && <Meta label="時程">{duration}</Meta>}
             </dl>
           )}
-        </div>
+        </header>
 
         <div className="flex flex-col gap-4">
-          <ProjectCover project={project} sizes="(min-width: 920px) 880px, 100vw" priority />
+          <ProjectCover project={project} sizes="(min-width: 1120px) 1040px, 100vw" priority />
           {project.images.slice(1).map((img) => (
-            <div key={img.src} className="relative aspect-[909/600] w-full overflow-hidden rounded-[10px]">
-              <Image src={img.src} alt={img.alt} fill sizes="(min-width: 920px) 880px, 100vw" className="object-cover" />
+            <div key={img.src} className="relative aspect-[909/600] w-full overflow-hidden rounded-[4px]">
+              <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1120px) 1040px, 100vw" className="object-cover" />
             </div>
           ))}
         </div>
 
-        <Section title="我負責什麼">
-          <p className="text-[#C2C2C2] leading-[160%] md:text-lg">{project.role}</p>
-        </Section>
-        <Section title="遇到的問題">
-          <p className="text-[#C2C2C2] leading-[160%] md:text-lg">{project.problem}</p>
-        </Section>
-        <Section title="怎麼解決">
-          <BulletList items={project.solution} />
-        </Section>
-        <Section title="使用技術">
-          <div className="flex flex-wrap gap-2">
-            {project.tech.map((t) => (
-              <span key={t} className="bg-[#3F3F3F]/60 text-[#F2F2F2] text-sm rounded-sm h-[28px] px-3 flex items-center">
-                {t}
-              </span>
-            ))}
-          </div>
-        </Section>
-        <Section title="成果">
-          <BulletList items={project.results} />
-        </Section>
-        {testimonials && testimonials.length > 0 && (
-          <Section title="使用者怎麼說">
-            <div className="flex flex-col gap-4">
-              {testimonials.map((t) => (
-                <figure key={t.quote} className="rounded-[10px] bg-[linear-gradient(99deg,#232323_9.67%,#161616_84.56%)] p-5">
-                  <blockquote className="text-[#F2F2F2] leading-[160%] md:text-lg">「{t.quote}」</blockquote>
-                  <figcaption className="mt-3 text-sm text-[#A1A1A1]">— {t.author}</figcaption>
-                </figure>
-              ))}
-            </div>
+        <div className="flex flex-col gap-10">
+          <Section title="我負責什麼">
+            <p className="max-w-[40em] text-lg leading-relaxed">{project.role}</p>
           </Section>
-        )}
-        {links.length > 0 && (
-          <Section title="相關連結">
-            <div className="flex flex-wrap gap-3">
-              {links.map((link) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  {...EXTERNAL}
-                  className="h-[40px] px-4 border border-[#F2F2F2] text-white rounded-sm flex items-center whitespace-nowrap hover:bg-white/10"
-                >
-                  {link.label} ↗
-                </a>
-              ))}
-            </div>
+          <Section title="遇到的問題">
+            <p className="max-w-[40em] text-lg leading-relaxed">{project.problem}</p>
           </Section>
-        )}
+          <Section title="怎麼解決">
+            <BulletList items={project.solution} />
+          </Section>
+          <Section title="使用技術">
+            <ul className="flex flex-wrap gap-2">
+              {project.tech.map((t) => (
+                <li key={t} className="rounded-[3px] bg-board px-3 py-1.5 text-sm font-bold text-on-board">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </Section>
+          <Section title="成果">
+            <BulletList items={project.results} />
+          </Section>
+          {testimonials && testimonials.length > 0 && (
+            <Section title="使用者怎麼說">
+              <div className="flex flex-col gap-8">
+                {testimonials.map((t) => (
+                  <figure key={t.quote} className="flex flex-col gap-3">
+                    <blockquote className="text-2xl font-black leading-snug md:text-[28px]">「{t.quote}」</blockquote>
+                    <figcaption className="font-bold text-ink-muted">— {t.author}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </Section>
+          )}
+          {links.length > 0 && (
+            <Section title="相關連結">
+              <div className="flex flex-wrap gap-3">
+                {links.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    {...EXTERNAL}
+                    className="flex h-11 items-center whitespace-nowrap rounded-[3px] border-2 border-board px-4 font-bold hover:bg-board hover:text-on-board"
+                  >
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
+            </Section>
+          )}
+        </div>
 
-        <div className="flex flex-col items-center gap-4 rounded-[10px] bg-[linear-gradient(99deg,#232323_9.67%,#161616_84.56%)] px-5 py-8 text-center">
-          <p className="text-lg text-[#F2F2F2] md:text-xl">有類似的想法嗎？</p>
+        <div data-cta className="flex flex-col items-start gap-5 rounded-[4px] bg-board px-6 py-8 text-on-board md:flex-row md:items-center md:justify-between md:px-10">
+          <p className="text-2xl font-black">有類似的想法嗎？</p>
           <Link
             href="/#contact"
-            className="h-[40px] px-6 bg-[#FFFFFF]/90 rounded-sm text-black font-medium flex items-center whitespace-nowrap"
+            className="flex h-12 items-center whitespace-nowrap rounded-[3px] bg-cta px-5 font-black text-board hover:brightness-95"
           >
             免費聊聊你的需求
           </Link>
         </div>
 
         {(prev || next) && (
-          <nav aria-label="其他作品" className="grid gap-4 sm:grid-cols-2">
+          <nav aria-label="其他作品" className="grid gap-4 border-t-4 border-board pt-6 sm:grid-cols-2">
             {prev && (
-              <Link
-                href={`/projects/${prev.slug}`}
-                data-adjacent="prev"
-                className="flex flex-col gap-1 rounded-[10px] border border-[#3F3F3F] p-4 hover:border-[#777]"
-              >
-                <span className="text-sm text-[#A1A1A1]">← 上一件</span>
-                <span className="text-[#F2F2F2]">{prev.title}</span>
+              <Link href={`/projects/${prev.slug}`} data-adjacent="prev" className="group flex flex-col gap-1">
+                <span className="font-bold text-ink-muted">← 上一件</span>
+                <span className="text-xl font-black group-hover:underline group-hover:underline-offset-4">{prev.title}</span>
               </Link>
             )}
             {next && (
               <Link
                 href={`/projects/${next.slug}`}
                 data-adjacent="next"
-                className="flex flex-col gap-1 rounded-[10px] border border-[#3F3F3F] p-4 text-right hover:border-[#777] sm:col-start-2"
+                className="group flex flex-col gap-1 sm:col-start-2 sm:items-end sm:text-right"
               >
-                <span className="text-sm text-[#A1A1A1]">下一件 →</span>
-                <span className="text-[#F2F2F2]">{next.title}</span>
+                <span className="font-bold text-ink-muted">下一件 →</span>
+                <span className="text-xl font-black group-hover:underline group-hover:underline-offset-4">{next.title}</span>
               </Link>
             )}
           </nav>

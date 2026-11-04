@@ -9,7 +9,7 @@ import ProjectGrid from "./ProjectGrid";
 const ProjectsBrowser = ({ projects }: { projects: Project[] }) => {
   const filter = parseProjectType(useSearchParams().getAll("type"));
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-10">
       <FilterTabs active={filter} />
       <ProjectGrid projects={filterProjects(projects, filter)} />
     </div>

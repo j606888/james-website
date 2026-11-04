@@ -19,3 +19,10 @@ test("old names are gone from rendered pages", () => {
 test("document language is Traditional Chinese (Taiwan)", () => {
   expect(pages.home).toContain('<html lang="zh-Hant-TW"');
 });
+
+test("meta descriptions don't use the retired name Lee", () => {
+  for (const route of ["/", "projects", "about", "projects/dance-notes"]) {
+    const desc = readPage(route).match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+    expect(desc, route).not.toMatch(/\bLee\b/);
+  }
+});

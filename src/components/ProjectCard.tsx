@@ -1,32 +1,26 @@
 import Link from "next/link";
-import { PROJECT_TYPE_LABELS, type Project } from "@/data/projects";
+import type { Project } from "@/data/projects";
+import { LineBadges, LineStripe } from "./LineBars";
 import ProjectCover from "./ProjectCover";
 
 const ProjectCard = ({ project }: { project: Project }) => {
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="group flex flex-col gap-4 p-4 rounded-[10px] bg-[linear-gradient(99deg,#232323_9.67%,#161616_84.56%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB923C] md:p-5"
-    >
+    <Link href={`/projects/${project.slug}`} className="group flex flex-col gap-5 border-t-4 border-board pt-5">
       <ProjectCover
         project={project}
-        sizes="(min-width: 768px) 50vw, 100vw"
-        imageClassName="transition-transform duration-1000 group-hover:scale-103"
+        sizes="(min-width: 1280px) 620px, (min-width: 768px) 50vw, 100vw"
+        imageClassName="transition-transform duration-700 ease-out group-hover:scale-[1.02]"
       />
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap gap-2">
-          {project.types.map((type) => (
-            <span
-              key={type}
-              className="bg-[#3F3F3F]/60 text-[#F2F2F2] text-xs rounded-sm h-[24px] px-2 flex items-center"
-            >
-              {PROJECT_TYPE_LABELS[type]}
-            </span>
-          ))}
+      <div className="flex gap-4">
+        <LineStripe types={project.types} />
+        <div className="flex min-w-0 flex-col gap-2">
+          <LineBadges types={project.types} />
+          <h2 className="text-2xl font-black leading-tight group-hover:underline group-hover:decoration-4 group-hover:underline-offset-8 md:text-[32px]">
+            {project.title}
+          </h2>
+          <p className="text-lg font-bold">{project.subtitle}</p>
+          <p className="max-w-[46ch] leading-relaxed text-ink-muted">{project.summary}</p>
         </div>
-        <h3 className="text-xl font-semibold text-[#F2F2F2] md:text-[22px]">{project.title}</h3>
-        <p className="text-[#C2C2C2]">{project.subtitle}</p>
-        <p className="text-[#A1A1A1] leading-[160%]">{project.summary}</p>
       </div>
     </Link>
   );
