@@ -3,10 +3,10 @@ import { anchors, markup, readPage } from "./helpers";
 
 const home = markup(readPage("/"));
 const start = home.indexOf('id="portfolio"');
-const end = home.indexOf('id="contact"');
+const end = home.indexOf('id="how-i-use-ai"');
 const section = home.slice(start, end);
 
-test("portfolio section exists before contact", () => {
+test("portfolio section exists before the next section", () => {
   expect(start).toBeGreaterThan(-1);
   expect(end).toBeGreaterThan(start);
 });

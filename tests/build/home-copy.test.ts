@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { anchors, markup, readPage } from "./helpers";
-import { flat, specItems } from "./spec";
+import { flat, specItems, specSection } from "./spec";
 
 const home = markup(readPage("/"));
 const text = flat(home);
@@ -33,4 +33,42 @@ test("services copy is verbatim", () => {
     expect(text, head).toContain(flat(body));
   }
   expect(home).toContain('id="services"');
+});
+
+test("how I use AI copy and Claude Office link", () => {
+  const section = home.slice(home.indexOf('id="how-i-use-ai"'), home.indexOf('id="process"'));
+  const paragraph = specSection("我怎麼用 AI")
+    .split("\n")
+    .map((l) => l.trim())
+    .find((l) => l.startsWith("坦白說"))!;
+  expect(flat(section)).toContain(flat(paragraph));
+  expect(section).toContain('href="/projects/claude-office"');
+});
+
+test("process: 7 stations in order with verbatim copy", () => {
+  const section = home.slice(home.indexOf('id="process"'));
+  const t = flat(section);
+  let last = -1;
+  for (const line of specItems("合作流程")) {
+    const [title, body] = line.split("：");
+    const at = t.indexOf(flat(title) + flat(body));
+    expect(at, title).toBeGreaterThan(last);
+    last = at;
+  }
+  expect((section.match(/data-station/g) ?? []).length).toBeGreaterThanOrEqual(7);
+});
+
+test("FAQ: 5 questions and answers inside <details>", () => {
+  const details = home.match(/<details[\s\S]*?<\/details>/g) ?? [];
+  expect(details).toHaveLength(5);
+  const raw = specSection("FAQ");
+  const pairs = raw
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l.startsWith("- "))
+    .map((l) => l.slice(2).match(/(.+?？)\s*(.+)/)!);
+  pairs.forEach((m, i) => {
+    expect(flat(details[i])).toContain(flat(m[1]));
+    expect(flat(details[i])).toContain(flat(m[2]));
+  });
 });

@@ -27,12 +27,13 @@ type Props = {
 };
 
 const LAYOUT = {
-  horizontal: { list: "flex-row", item: "flex-1 flex-col pr-4", seg: "seg-h" },
-  vertical: { list: "flex-col", item: "flex-row gap-4 pb-10 last:pb-0", seg: "seg-v" },
+  horizontal: { list: "flex-row", item: "flex-1 flex-col pr-4", seg: "seg-h", body: "pt-4" },
+  vertical: { list: "flex-col", item: "flex-row gap-4 pb-10 last:pb-0", seg: "seg-v", body: "" },
   responsive: {
     list: "flex-col md:flex-row",
     item: "flex-row gap-4 pb-10 last:pb-0 md:flex-1 md:flex-col md:gap-0 md:pb-0 md:pr-4",
     seg: "seg-v md:seg-h",
+    body: "md:pt-4",
   },
 } as const;
 
@@ -126,7 +127,7 @@ const RouteLine = ({
               <span aria-hidden className={`route-seg ${layout.seg}`} data-filled={filled ? "true" : "false"} />
             )}
             <Marker state={state} />
-            <div className="flex min-w-0 flex-col gap-1 md:pt-4">
+            <div className={`flex min-w-0 flex-col gap-1 ${layout.body}`}>
               <span className={`text-lg font-black leading-snug ${labelTone}`}>{label}</span>
               {s.sub && <span className={`text-[15px] leading-relaxed ${subTone}`}>{s.sub}</span>}
               {s.extra}
