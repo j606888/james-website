@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
+import Navbar from "@/features/Navbar";
+import SiteFooter from "@/components/SiteFooter";
 
 const roboto = Roboto({
   variable: "--font-roboto",
@@ -28,7 +30,9 @@ export default function RootLayout({
       <body
         className={`${roboto.variable} antialiased`}
       >
+        <Navbar />
         {children}
+        <SiteFooter />
         <Analytics />
       </body>
     </html>

@@ -25,7 +25,7 @@ const Hero = () => {
             免費聊聊你的需求
           </Link>
           <Link
-            href="/#portfolio"
+            href="/projects"
             className="flex items-center justify-center flex-auto h-[40px] px-3 whitespace-nowrap border border-[#F2F2F2] text-white rounded-sm cursor-pointer md:w-auto md:px-6 md:flex-none md:font-medium"
           >
             看看我做過什麼
