@@ -5,13 +5,13 @@ const CONTENT = [
     title: "馬太網路 後台網站",
     description:
       "串接 Google Maps API 擷取指定區域的公司資訊，並透過第三方服務檢測 Email 健康狀況。同時導入 OpenAI API，實現多項智慧化功能，提升系統應用價值。",
-    image: "/port-1.jpg",
+    image: "/projects/eagletrade/cover.jpg",
   },
   {
     title: "晉宏實業 形象網站",
     description:
       "與設計師協作，從零打造傳統產業的企業形象網站。透過與業務部門的密切溝通，最終完成兼具專業企業形象與年輕活力元素的網站設計與開發。",
-    image: "/port-2.jpg",
+    image: "/projects/jinnhorng/cover.jpg",
   },
 ];
 
