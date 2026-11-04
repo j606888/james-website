@@ -1,7 +1,7 @@
 import Marquee from "@/components/Marquee";
 
 const Hero = () => {
-  const scrollTo = (id) => {
+  const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });

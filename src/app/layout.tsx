@@ -12,7 +12,11 @@ export const metadata = {
   description: "擁有6年開發經驗，專精後端系統與前端設計，能同時兼顧程式架構與使用者體驗",
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="zh-TW">
       <body
