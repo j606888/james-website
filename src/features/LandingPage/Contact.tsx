@@ -1,5 +1,4 @@
 import { SiLine, SiInstagram } from "react-icons/si";
-import { LuPhone } from "react-icons/lu";
 
 const CONTENT = [
   {
@@ -15,12 +14,6 @@ const CONTENT = [
     url: "https://www.instagram.com/j606888/",
     icon: SiInstagram,
     bgColor: "#313131",
-  },
-  {
-    title: "Phone",
-    account: "0968313044",
-    icon: LuPhone,
-    bgColor: "#222222",
   },
 ];
 
@@ -40,15 +33,13 @@ const Contact = () => {
           </div>
           <div className="flex flex-col md:flex-row">
             {CONTENT.map((item, index) => (
-              <div
+              <a
                 key={index}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="relative flex gap-3 h-40 items-center justify-center cursor-pointer md:w-full md:h-[240px] group"
                 style={{ backgroundColor: item.bgColor }}
-                onClick={() =>
-                  item.title === "Phone"
-                    ? (window.location.href = `tel:${item.account}`)
-                    : window.open(item.url, "_blank")
-                }
               >
                 <item.icon className="w-10 h-10 text-[#F2F2F2]/70 md:w-14 md:h-14 md:border-b-2 md:border-b-[#FB923C] md:pb-2 " />
                 <div className="flex flex-col gap-0.5 w-26 md:hidden">
@@ -65,7 +56,7 @@ const Contact = () => {
                     {item.account}
                   </p>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>

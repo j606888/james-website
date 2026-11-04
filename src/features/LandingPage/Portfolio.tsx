@@ -6,16 +6,10 @@ const CONTENT = [
     image: "/port-1.jpg",
   },
   {
-    title: "晉弘實業 形象網站",
+    title: "晉宏實業 形象網站",
     description:
       "與設計師協作，從零打造傳統產業的企業形象網站。透過與業務部門的密切溝通，最終完成兼具專業企業形象與年輕活力元素的網站設計與開發。",
     image: "/port-2.jpg",
-  },
-  {
-    title: "Danceloop",
-    description:
-      "一個專為舞蹈社群打造的影音平台。為避免 YouTube 的版權風險，自行實作影片上傳與串流功能，並設計可自訂的 篩選系統，提升課程與 Party 影片的檢索效率與使用體驗。",
-    image: "/port-3.jpg",
   },
 ];
 
