@@ -11,6 +11,8 @@
     "test:build": "vitest run tests/build"
   },
   "dependencies": {
+    "@fontsource/noto-sans-tc": "5",
+    "@fontsource/overpass": "5",
     "@vercel/analytics": "^1.5.0",
     "motion": "^12.23.12",
     "next": "15.5.29",

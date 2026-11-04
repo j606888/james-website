@@ -14,8 +14,8 @@
   --color-line-app: #0070bd;
   --color-line-system: #008659;
   --color-line-side: #f8b61c;
-  --font-sans: var(--font-noto-tc), var(--font-overpass), "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-latin: var(--font-overpass), var(--font-noto-tc), sans-serif;
+  --font-sans: "Noto Sans TC", "Overpass", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-latin: "Overpass", "Noto Sans TC", sans-serif;
 }
 
 body {

@@ -232,6 +232,16 @@
     "@eslint/core" "^0.15.2"
     levn "^0.4.1"
 
+"@fontsource/noto-sans-tc@5":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/noto-sans-tc/-/noto-sans-tc-5.3.1.tgz#a5805fb6f8d1880975327591302afda0ae5d3954"
+  integrity sha512-kiOTKRnkEV4dsMqfmIuH3TnkYp5Rqq2f4LgAArx0Y5eVzCebU2TgWup5TWCWWSk28nBf4mgunLTyQP+xQ74gcQ==
+
+"@fontsource/overpass@5":
+  version "5.3.0"
+  resolved "https://registry.yarnpkg.com/@fontsource/overpass/-/overpass-5.3.0.tgz#8da20123088b644b028a6d05735ef62fd77c60f4"
+  integrity sha512-601DJ9xb8+8XbxAS05+lkh9cW6wc4TnXL2vhQBUN6PrtE/mQTgxqrqac7rXkthyJO7c3KMHOpl9Tt0sRql1p5Q==
+
 "@humanfs/core@^0.19.1":
   version "0.19.1"
   resolved "https://registry.yarnpkg.com/@humanfs/core/-/core-0.19.1.tgz#17c55ca7d426733fe3c561906b8173c336b40a77"

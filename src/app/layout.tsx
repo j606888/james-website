@@ -1,24 +1,18 @@
 import type { Metadata } from "next";
-import { Noto_Sans_TC, Overpass } from "next/font/google";
+// Self-hosted via Fontsource: next/font/google fetches from Google at build time,
+// and Google serves extensionless font URLs to Vercel's build machines, which crashes its loader.
+import "@fontsource/noto-sans-tc/400.css";
+import "@fontsource/noto-sans-tc/500.css";
+import "@fontsource/noto-sans-tc/700.css";
+import "@fontsource/noto-sans-tc/900.css";
+import "@fontsource/overpass/latin-400.css";
+import "@fontsource/overpass/latin-600.css";
+import "@fontsource/overpass/latin-800.css";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "@/features/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
-
-const notoTC = Noto_Sans_TC({
-  variable: "--font-noto-tc",
-  weight: ["400", "500", "700", "900"],
-  display: "swap",
-  preload: false,
-});
-
-const overpass = Overpass({
-  variable: "--font-overpass",
-  subsets: ["latin"],
-  weight: ["400", "600", "800"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,7 +32,6 @@ export default function RootLayout({
     <html
       lang="zh-Hant-TW"
       data-scroll-behavior="smooth"
-      className={`${notoTC.variable} ${overpass.variable}`}
     >
       <body
         className="antialiased"
