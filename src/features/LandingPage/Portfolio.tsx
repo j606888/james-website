@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const CONTENT = [
   {
     title: "馬太網路 後台網站",
@@ -33,9 +35,12 @@ const Portfolio = () => {
                 className="flex flex-col gap-4 p-4 bg-[linear-gradient(180deg,#3A3A3A_9.79%,#181818_89.02%)] rounded-[10px] md:flex-row-reverse md:p-6 md:bg-[linear-gradient(99deg,#232323_9.67%,#161616_84.56%)]"
               >
                 <div className=" rounded-[10px] md:w-[45%] overflow-hidden group">
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.title}
+                    width={909}
+                    height={600}
+                    sizes="(min-width: 768px) 45vw, 100vw"
                     className="w-full h-full object-cover group-hover:scale-103 transition-all duration-1000"
                   />
                 </div>
