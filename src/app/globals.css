@@ -45,3 +45,59 @@ body {
     scroll-behavior: smooth;
   }
 }
+
+/* RouteLine：每一段軌道上疊一段路線色，依序填滿＝一筆畫 */
+.route-seg {
+  position: absolute;
+  background: var(--track);
+}
+.route-seg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--route);
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.route-seg[data-filled="false"]::after {
+  transform: scaleY(0);
+}
+.seg-v {
+  left: 10px;
+  top: 12px;
+  width: 4px;
+  height: 100%;
+}
+.seg-v::after {
+  transform-origin: top;
+}
+@media (min-width: 48rem) {
+  .md\:seg-h {
+    left: 12px;
+    top: 10px;
+    height: 4px;
+    width: 100%;
+  }
+  .md\:seg-h::after {
+    transform-origin: left;
+  }
+  .md\:seg-h[data-filled="false"]::after {
+    transform: scaleX(0);
+  }
+}
+.seg-h {
+  left: 12px;
+  top: 10px;
+  height: 4px;
+  width: 100%;
+}
+.seg-h::after {
+  transform-origin: left;
+}
+.seg-h[data-filled="false"]::after {
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-seg::after {
+    transition: none;
+  }
+}
