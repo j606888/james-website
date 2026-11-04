@@ -36,7 +36,7 @@ test("honeypot is present but hidden from people", () => {
 test("direct contacts beside the form, no phone number", () => {
   const links = anchors(section);
   expect(links.some((a) => a.includes('href="mailto:j606888@gmail.com"'))).toBe(true);
-  expect(links.some((a) => a.includes('href="https://www.instagram.com/j606888/"'))).toBe(true);
+  expect(links.some((a) => a.includes('href="https://www.instagram.com/damn.dingding/"'))).toBe(true);
   expect(links.some((a) => a.includes('href="https://line.me/ti/p/jlUfHWWDkF"'))).toBe(true);
   expect(home).not.toContain("tel:");
   expect(home).not.toContain("0968313044");

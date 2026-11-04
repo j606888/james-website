@@ -6,7 +6,7 @@ export const NAV_LINKS = [
 
 export const CONTACT = {
   email: "j606888@gmail.com",
-  instagram: { label: "j606888", url: "https://www.instagram.com/j606888/" },
+  instagram: { label: "damn.dingding", url: "https://www.instagram.com/damn.dingding/" },
   line: { label: "加 LINE 好友", url: "https://line.me/ti/p/jlUfHWWDkF" },
 } as const;
 

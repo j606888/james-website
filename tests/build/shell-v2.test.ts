@@ -19,7 +19,7 @@ test("mobile menu button is wired for assistive tech", () => {
 
 test("footer lists email, IG and LINE", () => {
   expect(has("mailto:j606888@gmail.com")).toBe(true);
-  for (const url of ["https://www.instagram.com/j606888/", "https://line.me/ti/p/jlUfHWWDkF"]) {
+  for (const url of ["https://www.instagram.com/damn.dingding/", "https://line.me/ti/p/jlUfHWWDkF"]) {
     const a = links.filter((x) => x.includes(`href="${url}"`));
     expect(a.length, url).toBeGreaterThan(0);
     for (const x of a) expect(x, url).toContain('rel="noopener noreferrer"');

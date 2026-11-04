@@ -16,7 +16,7 @@ describe("personJsonLd", () => {
       alternateName: "丁丁",
       email: "mailto:j606888@gmail.com",
       address: { addressLocality: "台南市", addressCountry: "TW" },
-      sameAs: ["https://www.instagram.com/j606888/"],
+      sameAs: ["https://www.instagram.com/damn.dingding/"],
     });
   });
 });
