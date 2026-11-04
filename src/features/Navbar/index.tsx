@@ -1,23 +1,21 @@
 import Link from "next/link";
-
-const NAV_LINKS = [
-  { href: "/projects", label: "作品" },
-  { href: "/#services", label: "服務" },
-];
+import StationName from "@/components/StationName";
+import { NAV_LINKS } from "./links";
+import MobileMenu from "./MobileMenu";
 
 const Navbar = () => {
   return (
-    <div className="sticky top-0 z-50 flex items-center px-5 border-b border-[#F2F2F2/50] bg-[#000000]/60 h-[72px] backdrop-blur-[3px]">
-      <div className="max-w-[1280px] w-full mx-auto flex items-center justify-between gap-4">
-        <Link href="/">
-          <span className="text-xl font-black text-white md:text-2xl">丁丁</span>
+    <header className="sticky top-0 z-50 bg-board text-on-board">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 md:h-[72px] md:gap-6 md:px-5">
+        <Link href="/" aria-label="丁丁 首頁" className="shrink-0">
+          <StationName />
         </Link>
-        <nav className="hidden md:flex items-center gap-8 ml-auto mr-4">
+        <nav aria-label="主要" className="ml-auto hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-[#C2C2C2] hover:text-[#F2F2F2] transition-colors"
+              className="text-[17px] font-bold text-on-board-muted transition-colors hover:text-on-board"
             >
               {link.label}
             </Link>
@@ -25,12 +23,13 @@ const Navbar = () => {
         </nav>
         <Link
           href="/#contact"
-          className="flex items-center justify-center h-[36px] px-3 bg-[#FFFFFF]/90 rounded-sm text-black text-sm font-medium whitespace-nowrap md:text-base"
+          className="ml-auto flex h-10 shrink-0 items-center whitespace-nowrap rounded-[3px] bg-cta px-3 text-sm font-bold text-board transition-[filter] hover:brightness-95 md:ml-0 md:px-4 md:text-base"
         >
           免費聊聊你的需求
         </Link>
+        <MobileMenu />
       </div>
-    </div>
+    </header>
   );
 };
 
