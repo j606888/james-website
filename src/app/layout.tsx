@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
@@ -7,9 +8,14 @@ const roboto = Roboto({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: "James Lee | 全端工程師",
-  description: "擁有6年開發經驗，專精後端系統與前端設計，能同時兼顧程式架構與使用者體驗",
+export const metadata: Metadata = {
+  metadataBase: new URL("https://hello-world.j606888.com"),
+  title: {
+    default: "Lee 李彥增｜接案全端工程師",
+    template: "%s | Lee 李彥增",
+  },
+  description:
+    "台南全端工程師 Lee，用 AI 加速，用一人工作室的預算做出 App 等級的品質。App、網站、後台系統、LINE 機器人，從需求討論、設計到上線一手包辦。",
 };
 
 export default function RootLayout({
