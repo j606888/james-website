@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# impeccable engine binary (platform-specific; auto-downloads to ~/.impeccable/bin)
+/.claude/skills/impeccable/scripts/bin/
