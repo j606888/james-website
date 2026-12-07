@@ -1,5 +1,5 @@
 import { WORKS } from "@/content/works";
-import { OG_SIZE, renderOg } from "@/lib/og";
+import { OG_SIZE, renderWorkOg } from "@/lib/og";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";
@@ -12,5 +12,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const work = WORKS.find((w) => w.slug === slug)!;
-  return renderOg({ kicker: `作品｜${work.tag}`, title: work.title, sub: work.one });
+  return renderWorkOg({ kind: `作品｜${work.tag}`, title: work.title });
 }
