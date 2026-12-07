@@ -22,10 +22,12 @@ describe("works", () => {
     }
   });
 
-  it("only point at photos that exist", () => {
+  it("only point at photos that exist, each with its uncropped -full version", () => {
     for (const w of WORKS)
-      for (const src of [w.images.card, w.images.hero, ...w.images.details].filter(Boolean))
+      for (const src of [w.images.card, w.images.hero, ...w.images.details].filter(Boolean)) {
         expect(existsSync(join("public", src!)), src).toBe(true);
+        expect(existsSync(join("public", src!.replace(/\.webp$/, "-full.webp"))), src).toBe(true);
+      }
   });
 });
 
@@ -41,6 +43,7 @@ describe("photos", () => {
       const { width = 0, height = 0, format } = await sharp(p).metadata();
       expect(format, p).toBe("webp");
       expect(width, p).toBeLessThanOrEqual(1600);
+      if (/-full\.webp$/.test(p)) continue; // uncropped originals for the full-screen view
       const ratio = /hero\.webp$/.test(p) ? 16 / 9 : /me\.webp$/.test(p) ? 4 / 5 : 4 / 3;
       expect(Math.abs(width / height - ratio), p).toBeLessThan(0.01);
     }

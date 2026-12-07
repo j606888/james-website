@@ -18,3 +18,55 @@
 /* 找不到頁面／錯誤頁 */
 .lost{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:40px 20px}
 .lost p{margin:0;color:var(--dim)}
+
+/* 手機首屏：文字和按鈕往下移，跟上方的點點細胞拉開距離（設計檔是 62%） */
+@media(max-width:600px){.hc{height:72%}}
+
+/* 合作方式：設計檔沒有這一區，沿用服務卡片的框線、底色和金色小標 */
+.pl-steps{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pl-steps li{display:flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+.pl-steps b{font:700 12px/1 var(--inter),sans-serif;letter-spacing:.08em;color:var(--gold)}
+.pls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pl{padding:28px 26px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.pl h3{margin:12px 0 8px;font-size:clamp(24px,3vw,30px);font-weight:900;letter-spacing:.03em}
+.pl p{margin:0;color:var(--dim);font-size:15.5px;line-height:1.75}
+@media(max-width:760px){.pls{grid-template-columns:1fr}}
+
+/* 左上角：名字後面加職稱，讓第一次來的人知道丁丁是做什麼的；極窄的螢幕（340px 以下）只留名字 */
+.logo{display:inline-flex;align-items:center}
+.logo .logo-sub{margin-left:12px;padding-left:12px;border-left:1px solid rgba(255,255,255,.28);font:500 13px/1 var(--noto),sans-serif;letter-spacing:.08em;color:var(--dim)}
+@media(max-width:340px){.logo .logo-sub{display:none}}
+
+/* 矮的寬螢幕（例如 MacBook 開著瀏覽器）：文字往下放，讓上面的細胞有空間 */
+@media(min-width:601px) and (max-height:720px){.hc{height:72%}}
+
+/* 作品列：左右延伸到整個視窗寬度，第一張卡片仍對齊標題；滑鼠可以直接拖曳 */
+.strip{--edge:max(max(5vw,20px),calc((100vw - 1240px) / 2 + max(5vw,20px)));margin-inline:calc(50% - 50vw);padding-inline:var(--edge);scroll-padding-inline:var(--edge)}
+.strip{scroll-snap-type:none} /* 拖到哪裡停在哪裡，不自動對齊卡片 */
+@media(pointer:fine){.strip{cursor:grab}.strip.dragging{cursor:grabbing;user-select:none}.strip.dragging .wk{pointer-events:none}}
+.strip img{-webkit-user-drag:none;user-select:none}
+
+/* 捲動後的導覽列：更透一點，隱約看得到後面的內容經過（設計檔是 .72 底色、12px 模糊） */
+header.scrolled{background:rgba(5,5,7,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* 作品內頁：標題下的主要按鈕（例如 App Store） */
+.case .case-get{margin:-12px 0 28px}
+
+/* 作品內頁的照片：點一下放大到全螢幕，以彩色顯示 */
+.ph .zoom-hit{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ph .zoom-hit:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:inherit}
+html.zoom-lock{overflow:hidden}
+.lightbox{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:max(3vw,16px);background:rgba(5,5,7,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:zoom-out;animation:lb-in .3s ease-out}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.lightbox .lb-close{position:fixed;top:16px;right:16px;min-height:40px;padding:0 18px;font-size:14px}
+@keyframes lb-in{from{opacity:0}to{opacity:1}}
+
+/* 從首頁點進作品：做成浮在首頁上的面板。外圍看得到變暗、模糊的首頁，點外圍或「關閉」都會關掉 */
+.case.case-overlay{background:rgba(5,5,7,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:zoom-out}
+.case-overlay .case-sheet{position:relative;max-width:1000px;min-height:calc(100% - clamp(20px,5vh,56px));margin:clamp(20px,5vh,56px) auto 0;background:#101015;border:1px solid rgba(255,255,255,.16);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -10px 60px rgba(0,0,0,.6);cursor:auto}
+.case-overlay .case-bar{border-radius:24px 24px 0 0;background:rgba(16,16,21,.85)}
+.case-overlay .case-in{padding-bottom:80px}
+.case-overlay .ph{background-color:#0b0b0f}
+.case-bar-r{display:flex;align-items:center;gap:12px}
+@media(max-width:600px){.case-overlay .case-sheet{margin-top:44px;min-height:calc(100% - 44px);border-radius:18px 18px 0 0}.case-overlay .case-bar{border-radius:18px 18px 0 0}}
+

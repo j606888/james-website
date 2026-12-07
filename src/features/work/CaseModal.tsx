@@ -5,7 +5,7 @@ import type { Work } from "@/content/works";
 import CaseView from "./CaseView";
 
 /**
- * Full-screen case page on top of the home page (the design's #case overlay).
+ * Case page as a sheet over the dimmed home page (the design's #case overlay, made to read as a layer).
  * While open, html.lock stops page scrolling and pauses the hero animation.
  */
 export default function CaseModal({ work }: { work: Work }) {
@@ -40,8 +40,20 @@ export default function CaseModal({ work }: { work: Work }) {
   });
 
   return (
-    <section ref={ref} className={`case${on ? " on" : ""}`} id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" tabIndex={-1}>
-      <CaseView work={work} onClose={close} />
+    // Clicking the dimmed home page around the sheet closes it, like any modal.
+    <section
+      ref={ref}
+      className={`case case-overlay${on ? " on" : ""}`}
+      id="case"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="case-title"
+      tabIndex={-1}
+      onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+    >
+      <div className="case-sheet">
+        <CaseView work={work} onClose={close} />
+      </div>
     </section>
   );
 }
