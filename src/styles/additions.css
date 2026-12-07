@@ -100,3 +100,7 @@ html.zoom-lock{overflow:hidden}
 .inq-done strong{font-size:22px}
 .inq-done p{margin:8px 0 0;color:var(--dim)}
 @media(max-width:600px){.inq-row{grid-template-columns:1fr}.inq-foot .btn{width:100%}}
+
+/* Footer link to /shark (the shark page itself is styled in features/shark/shark.css) */
+.shark-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;transition:border-color .3s,box-shadow .3s}
+.shark-link:hover,.shark-link:focus-visible{border-color:var(--gold);box-shadow:0 0 22px rgba(245,200,106,.25);outline:none}

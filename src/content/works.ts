@@ -197,6 +197,29 @@ export const WORKS: Work[] = [
       alt: "SD Event 主辦方後台的活動列表，旁邊是手機上的報名頁",
     },
   },
+  {
+    slug: "plush-shark",
+    tag: "小專案",
+    title: "毛絨鯊魚",
+    one: "一隻會在網頁上游來游去的毛絨鯊魚，點哪裡就游過去。",
+    cta: { label: "進去玩玩看", url: "/shark" },
+    problem: "想試試看：不用任何 3D 模型和圖片，只靠程式，能不能在網頁上做出一隻看起來軟綿綿、有毛的鯊魚。",
+    how: [
+      "身體和鰭的形狀全部用程式算出來，沒有 3D 模型檔",
+      "毛是一層一層疊上去的，擺尾時會跟著晃、慢半拍",
+      "5 種鯊魚、9 種皮膚：素色、斑點、虎紋、乳牛、彩虹、星空",
+      "點畫面任一處，牠會轉頭游過去；手機也能玩",
+    ],
+    results: null,
+    links: [{ label: "打開鯊魚頁", url: "/shark" }],
+    images: {
+      card: "/work/plush-shark/card.webp",
+      hero: "/work/plush-shark/hero.webp",
+      details: ["/work/plush-shark/detail-1.webp", "/work/plush-shark/detail-2.webp"],
+      detailAlts: ["虎紋皮膚的大白鯊", "星空皮膚的胖胖鯊"],
+      alt: "粉紅色的毛絨鎚頭鯊在米色背景上游，旁邊是換鯊魚種類和皮膚的面板",
+    },
+  },
 ];
 
 export function workIndex(slug: string): number {
