@@ -1,9 +1,8 @@
-import { SERVICES, type Service } from "@/content/home";
-import { PROJECT_TYPE_LABELS, type Project } from "@/data/projects";
-import { CONTACT } from "@/features/Navbar/links";
-import { SITE_URL, absoluteUrl } from "@/lib/seo";
+import { CONTACT, SERVICES } from "@/content/site";
+import type { Work } from "@/content/works";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo";
 
-// Structured data for search engines. Every value comes from the content/data files; nothing is added here.
+// Structured data for search engines. Every value comes from the content files; nothing is added here.
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 const SERVICE_ID = `${SITE_URL}/#service`;
@@ -14,98 +13,47 @@ export function personJsonLd() {
   return {
     "@type": "Person",
     "@id": PERSON_ID,
-    name: "李彥增",
-    alternateName: "丁丁",
+    name: SITE_NAME,
     url: SITE_URL,
     email: EMAIL,
-    jobTitle: "全端工程師",
+    jobTitle: "接案工程師",
     address: TAINAN,
     sameAs: [CONTACT.instagram.url],
   };
 }
 
-/**
- * NT$ amounts in a price line: "NT$2 萬起" → [20000]; "時薪 NT$1,200–2,000" → [1200, 2000];
- * "NT$1.5 萬起" → [15000]. 萬 applies to the number it follows; in a range like "NT$1–2 萬"
- * the lower number shares it, but not in "NT$5,000–10 萬" (5,000 is already larger than 10).
- */
-function amounts(price: string): number[] {
-  const num = String.raw`([\d,]+(?:\.\d+)?)(\s*萬)?`;
-  const m = price.match(new RegExp(String.raw`NT\$\s*${num}(?:\s*[–-]\s*${num})?`));
-  if (!m) return [];
-  const value = (n: string) => Number(n.replace(/,/g, ""));
-  const [, lo, loWan, hi, hiWan] = m;
-  if (hi === undefined) return [value(lo) * (loWan ? 10000 : 1)];
-  const loUnit = loWan || (hiWan && value(lo) <= value(hi)) ? 10000 : 1;
-  return [value(lo) * loUnit, value(hi) * (hiWan ? 10000 : 1)];
-}
-
-function priceSpecification(service: Service) {
-  if (service.price === null) return undefined;
-  const [min, max] = amounts(service.price);
-  if (!min) throw new Error(`Can't read a price from "${service.price}" (${service.id})`);
-  const range = { minPrice: min, ...(max ? { maxPrice: max } : {}), priceCurrency: "TWD" };
-  if (/時薪/.test(service.price)) return { "@type": "UnitPriceSpecification", ...range, unitCode: "HUR" };
-  return { "@type": "PriceSpecification", ...range };
-}
-
-/** "NT$20,000+", from the development service's starting price. */
-function priceRange(services: Service[]): string {
-  const dev = services.find((s) => s.id === "dev");
-  const [min] = dev?.price ? amounts(dev.price) : [];
-  if (!min) throw new Error("Can't derive priceRange: the dev service has no readable price");
-  return `NT$${min.toLocaleString("en-US")}+`;
-}
-
-export function professionalServiceJsonLd(services: Service[] = SERVICES) {
+export function professionalServiceJsonLd() {
   return {
     "@type": "ProfessionalService",
     "@id": SERVICE_ID,
-    name: "丁丁接案｜李彥增",
+    name: SITE_NAME,
+    description: SITE_DESCRIPTION,
     url: SITE_URL,
     email: EMAIL,
     founder: { "@id": PERSON_ID },
     address: TAINAN,
-    areaServed: { "@type": "City", name: "台南市" },
-    priceRange: priceRange(services),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "服務",
-      itemListElement: services.map((service) => {
-        const spec = priceSpecification(service);
-        return {
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name: service.title, description: service.body },
-          ...(spec ? { priceSpecification: spec } : {}),
-        };
-      }),
+      itemListElement: SERVICES.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.title, description: s.body },
+      })),
     },
   };
 }
 
-export function projectJsonLd(project: Project) {
-  const url = absoluteUrl(`/projects/${project.slug}`);
+export function workJsonLd(work: Work) {
+  const url = absoluteUrl(`/work/${work.slug}`);
   return {
     "@type": "CreativeWork",
     "@id": `${url}#work`,
-    name: project.title,
-    headline: project.subtitle,
-    description: project.summary,
+    name: work.title,
+    description: work.one,
     url,
-    creator: { "@id": PERSON_ID, "@type": "Person", name: "李彥增" },
-    genre: project.types.map((t) => PROJECT_TYPE_LABELS[t]),
-    keywords: project.tech.join(", "),
-    ...(project.year && /^\d{4}$/.test(project.year) ? { dateCreated: project.year } : {}),
-    ...(project.images[0] ? { image: absoluteUrl(project.images[0].src) } : {}),
-    ...(project.client?.public
-      ? {
-          sourceOrganization: {
-            "@type": "Organization",
-            name: project.client.name,
-            ...(project.client.url ? { url: project.client.url } : {}),
-          },
-        }
-      : {}),
+    genre: work.tag,
+    creator: { "@id": PERSON_ID, "@type": "Person", name: SITE_NAME },
+    ...(work.images.hero ? { image: absoluteUrl(work.images.hero) } : {}),
   };
 }
 

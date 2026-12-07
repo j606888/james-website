@@ -46,3 +46,6 @@ next-env.d.ts
 /.impeccable/questions/
 /.impeccable/review/
 !.env.example
+
+# font sources (yarn fonts downloads them)
+/assets/fonts/

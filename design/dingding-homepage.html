@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丁丁的網站</title>
+<meta name="description" content="丁丁｜接案的全端工程師。網站、後台系統、iOS App、AI 導入，從設計到上線一個人包辦。">
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:title" content="丁丁的網站｜接案工程師">
+<meta property="og:description" content="網站、後台系統、iOS App、AI 導入，從設計到上線一個人包辦。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23f4f2ee'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter+Tight:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, quiet, a little showy — a freelancer's night-sky business card
+   IDEA: a soft dot creature breathing over a sea of dots — the same dots make up both
+   PICTURE: WebGL dot-grid wave hero; grayscale work photos that warm into colour when seen
+   COLOUR and TYPE: ink #050507, white #f4f2ee, gold #f5c86a only on tiny labels; Noto Sans TC 900 + Inter Tight
+   LAYOUT: hero, skill marquee, 5 services, numbers, swipeable work strip, short résumé, contact, sticky LINE bar on phone */
+:root{color-scheme:dark;--bg:#050507;--card:#0d0d11;--line:rgba(255,255,255,.12);--ink:#f4f2ee;--dim:rgba(244,242,238,.58);--gold:#f5c86a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans TC",sans-serif}
+h2{font-weight:900;font-size:clamp(32px,6.6vw,56px);line-height:1.08;margin:0 0 12px;letter-spacing:.01em;text-wrap:balance}
+::selection{background:#f4f2ee;color:#050507}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn.mag{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s,box-shadow .3s,border-color .3s}
+.lead{color:var(--dim);margin:0 0 32px;max-width:36em}
+.band{padding:clamp(64px,10vw,120px) max(5vw,20px);max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 15px/1 "Noto Sans TC",sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.35);background:rgba(5,5,7,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);cursor:pointer;transition:background .3s,color .3s,box-shadow .3s,border-color .3s}
+.btn:hover,.btn:focus-visible{border-color:var(--gold);box-shadow:0 0 28px rgba(245,200,106,.3);outline:none}
+.btn.solid{background:var(--ink);color:#050507;border-color:var(--ink)}
+.btn.solid:hover,.btn.solid:focus-visible{background:#fff;box-shadow:0 0 32px rgba(255,255,255,.35)}
+.reveal{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
+.reveal.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,18px);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(5,5,7,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line)}
+.logo{font:800 17px/1 "Noto Sans TC",sans-serif;letter-spacing:.12em;text-decoration:none}
+nav{display:flex;gap:6px;align-items:center}
+nav a.nl{font-size:14px;color:var(--dim);text-decoration:none;padding:12px 10px}
+nav a.nl:hover{color:var(--ink)}
+header .btn{min-height:40px;padding:0 18px;font-size:14px}
+@media(max-width:720px){nav a.nl{display:none}}
+</style>
+<header id="hdr">
+  <a class="logo" href="#top">丁丁</a>
+  <nav>
+    <a class="nl" href="#services">服務</a>
+    <a class="nl" href="#work">作品</a>
+    <a class="nl" href="#about">經歷</a>
+    <a class="btn" href="#contact">聯絡我</a>
+  </nav>
+</header>
+
+<style>
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
+#gl.ready{opacity:1}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 36%,transparent 40%,rgba(2,2,6,.7) 100%),linear-gradient(to bottom,transparent 72%,var(--bg) 100%)}
+.hc{position:absolute;left:0;right:0;top:0;height:66%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px;z-index:2}
+.hi{margin:0 0 10px;color:var(--dim);font-size:15px;letter-spacing:.08em;opacity:0;animation:up 1.4s .5s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1{margin:0;font-weight:900;font-size:clamp(30px,5.4vw,60px);line-height:1.1;letter-spacing:.05em;text-wrap:balance;text-shadow:0 0 30px rgba(255,236,200,.25);opacity:0;animation:up 1.6s .7s cubic-bezier(.2,.7,.2,1) forwards}
+.sub{margin:14px 0 0;color:var(--dim);max-width:30em;font-size:16px;opacity:0;animation:up 1.6s .9s cubic-bezier(.2,.7,.2,1) forwards}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px;opacity:0;animation:up 1.6s 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;font:500 11px/1 "Inter Tight",sans-serif;letter-spacing:.3em;color:var(--dim);text-decoration:none;padding:12px}
+.scrollhint::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--ink),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:600px){.hc{height:62%}.hero h1{font-size:clamp(26px,7.6vw,34px)}.sub{font-size:15px}.hi{font-size:13px}}
+</style>
+<section class="hero" id="top">
+  <canvas id="gl"></canvas>
+  <div class="vig"></div>
+  <div class="hc">
+    <p class="hi">我是丁丁｜接案工程師</p>
+    <h1>一起做點沒看過的東西。</h1>
+    <p class="sub">網站、後台系統、iOS App、AI 導入，從設計到上線一個人包辦。</p>
+    <div class="cta">
+      <a class="btn solid" href="https://line.me/ti/p/~b10015040" target="_blank" rel="noopener">LINE 直接問</a>
+      <a class="btn" href="#work">看作品</a>
+    </div>
+  </div>
+  <a class="scrollhint" href="#services">SCROLL</a>
+</section>
+
+<style>
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:mq 28s linear infinite;font:800 clamp(28px,6vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:.02em}
+.marq span{color:transparent;-webkit-text-stroke:1px rgba(244,242,238,.5);padding-right:.6em}
+.marq span:nth-child(odd){color:var(--ink);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.sv{position:relative;padding:26px 24px 24px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.sv::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,-999px) var(--y,-999px),rgba(255,255,255,.09),transparent 60%);pointer-events:none}
+.sv h3{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:.03em}
+.sv .art{display:block;width:calc(100% + 48px);margin:-26px -24px 18px;aspect-ratio:25/12;background:radial-gradient(circle at 50% 45%,#16161c,#0d0d11 70%);border-bottom:1px solid var(--line)}
+.sv .art .s{fill:none;stroke:#f4f2ee;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l,600);stroke-dashoffset:var(--l,600)}
+.sv .art .f{fill:none;stroke:rgba(244,242,238,.35);stroke-width:1;stroke-dasharray:2 5}
+.sv .art .d{fill:#f4f2ee;opacity:0}
+.sv .art .g{fill:rgba(244,242,238,.18)}
+.sv.in .art .s{animation:draw 2.2s .2s cubic-bezier(.6,.1,.2,1) forwards}
+.sv.in .art .d{animation:pop .5s 1.8s forwards}
+.sv.in .art .p{animation:pulse 2.4s 2.2s ease-in-out infinite}
+.sv.in .art>g{animation:glow 4.5s 2.4s ease-in-out infinite;animation-delay:calc(2.4s + var(--dl,0s))}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.25));opacity:.82}50%{filter:drop-shadow(0 0 5px rgba(255,255,255,.75)) drop-shadow(0 0 14px rgba(200,215,255,.35));opacity:1}}
+@media (prefers-reduced-motion:reduce){.sv .art .s{stroke-dashoffset:0}.sv .art .d{opacity:1}}
+.sv p{margin:0;color:var(--dim);font-size:15px}
+.sv .ex{display:block;margin-top:14px;font-size:13px;color:var(--gold)}
+</style>
+<section class="band" id="services">
+  <h2 class="reveal">我能幫你做什麼</h2>
+  <p class="lead reveal">一個人顧好整個流程，不用在設計師、前端、後端之間傳話。</p>
+  <div class="svc" id="svc"></div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.nm{padding:34px 16px;text-align:center;border-inline-start:1px solid var(--line)}
+.nm:first-child{border:0}
+.nm b{display:block;font:800 clamp(40px,7vw,72px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.nm span{display:block;margin-top:10px;color:var(--dim);font-size:14px}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nm:nth-child(3){border-inline-start:0}.nm:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<div class="nums" id="nums"></div>
+
+<style>
+.wk-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.wk-nav{display:flex;gap:8px}
+.wk-nav .btn{min-height:44px;padding:0 18px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px);padding:4px max(5vw,20px) 18px;margin:0 calc(-1 * max(5vw,20px));scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.wk{flex:0 0 min(82vw,380px);scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;display:block;text-decoration:none;transition:border-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.wk:hover,.wk:focus-visible{border-color:rgba(255,255,255,.4);transform:translateY(-4px);outline:none}
+.wk .more{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px}
+.ph{position:relative;aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#0f0f14 0 12px,#121218 12px 24px);display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.ph em{font-style:normal;font-size:13px;color:var(--dim);border:1px dashed rgba(255,255,255,.22);padding:6px 12px;border-radius:999px}
+/* photos: grayscale + contrast so any colourful shot fits the black-and-white page; colour returns when hovered / centred */
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.85);transition:filter .8s}
+.wk:hover .ph img,.wk.lit .ph img{filter:none}
+.wk .tx{padding:20px 22px 24px}
+.tag{font:700 12px/1 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:.08em;color:var(--gold)}
+.wk h3{margin:10px 0 6px;font-size:20px;font-weight:900}
+.wk p{margin:0;color:var(--dim);font-size:15px}
+.note{font-size:13px;color:var(--dim);margin:6px 0 0}
+</style>
+<section class="band" id="work">
+  <div class="wk-head">
+    <div><h2 class="reveal">做過的東西</h2><p class="lead reveal" style="margin-bottom:0">左右滑動看看，從 App、系統到平面設計。</p></div>
+    <div class="wk-nav"><button class="btn" id="prev" aria-label="上一個作品">上一個</button><button class="btn" id="next" aria-label="下一個作品">下一個</button></div>
+  </div>
+  <div style="height:26px"></div>
+  <div class="strip" id="strip" tabindex="0"></div>
+  <p class="note">作品圖片待補，說明文字為暫定。</p>
+</section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.me{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.me .ph{aspect-ratio:4/5;border:0}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 26px 28px;border-left:1px solid var(--line)}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 14px rgba(255,255,255,.6)}
+.tl b{display:block;font-size:18px;font-weight:900}
+.tl span{color:var(--dim);font-size:15px}
+.langs{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.langs span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--dim)}
+@media(max-width:760px){.ab{grid-template-columns:1fr}.me{max-width:420px}}
+</style>
+<section class="band" id="about">
+  <div class="ab">
+    <div class="me reveal"><div class="ph"><em>個人照片待補</em></div></div>
+    <div>
+      <h2 class="reveal">關於丁丁</h2>
+      <p class="lead reveal">後端出身，做過前端、自學設計，現在把大量時間花在研究 AI 怎麼真的幫人把事情做完。</p>
+      <ul class="tl reveal" id="tl"></ul>
+      <div class="langs reveal"><span>中文</span><span>English</span><span>可遠端合作</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct{text-align:center;position:relative}
+.ct::before{content:"";position:absolute;left:50%;top:0;width:min(90vw,700px);height:340px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(245,200,106,.12),transparent);pointer-events:none}
+.ct h2{font-size:clamp(34px,8vw,64px)}
+.chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px;text-align:left}
+.ch{position:relative;display:block;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;transition:border-color .3s,transform .3s}
+.ch:hover,.ch:focus-visible{border-color:rgba(255,255,255,.4);transform:translateY(-3px);outline:none}
+.ch small{display:block;color:var(--dim);font-size:13px;letter-spacing:.06em}
+.ch strong{display:block;margin-top:8px;font:700 clamp(18px,2.4vw,22px)/1.3 "Inter Tight","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+.ch .go{display:inline-block;margin-top:14px;font-size:13px;color:var(--gold)}
+.copy{position:absolute;right:16px;top:16px;min-height:36px;padding:0 14px;font-size:13px}
+.ch.main{border-color:rgba(255,255,255,.4);background:linear-gradient(160deg,#16161c,#0d0d11)}
+@media(max-width:760px){.chs{grid-template-columns:1fr}}
+footer{padding:40px 20px 120px;text-align:center;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+</style>
+<section class="band ct" id="contact">
+  <h2 class="reveal">有想法？直接聊。</h2>
+  <p class="lead reveal" style="margin-inline:auto">還沒想清楚也沒關係，丟個大概，我幫你看能怎麼做、大概要多少。</p>
+  <div class="chs">
+    <div class="ch main reveal">
+      <small>LINE（最快）</small><strong>b10015040</strong>
+      <a class="go" href="https://line.me/ti/p/~b10015040" target="_blank" rel="noopener">加好友詢問</a>
+      <button class="btn copy" id="copyLine" type="button">複製 ID</button>
+    </div>
+    <a class="ch reveal" href="https://www.instagram.com/damn.dingding/" target="_blank" rel="noopener">
+      <small>Instagram</small><strong>@damn.dingding</strong><span class="go">看看我在忙什麼</span>
+    </a>
+    <a class="ch reveal" href="mailto:j606888@gmail.com">
+      <small>Email</small><strong>j606888@gmail.com</strong><span class="go">寄信給我</span>
+    </a>
+  </div>
+</section>
+<style>
+.case{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1),visibility .45s}
+.case.on{opacity:1;visibility:visible;transform:none}
+html.lock{overflow:hidden}
+.case-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px max(4vw,18px);background:rgba(5,5,7,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.case-bar .btn{min-height:40px;padding:0 18px;font-size:14px}
+.case-bar span{font-size:13px;color:var(--dim);font-family:"Inter Tight",sans-serif}
+.case-in{max-width:920px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,20px) 120px}
+.case h1{font:900 clamp(32px,6.4vw,56px)/1.1 "Inter Tight","Noto Sans TC",sans-serif;margin:10px 0 12px;letter-spacing:.01em;text-wrap:balance}
+.case .one{font-size:clamp(17px,2.2vw,20px);color:var(--dim);margin:0 0 30px;max-width:34em}
+.case .ph{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.case .hero-ph{aspect-ratio:16/9}
+.case .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.case .pair .ph{aspect-ratio:4/3}
+.cs{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 32px;padding:32px 0;border-bottom:1px solid var(--line)}
+.cs h2{font-size:15px;font-weight:700;color:var(--dim);letter-spacing:.06em;margin:4px 0 0}
+.cs p{margin:0;font-size:17px;line-height:1.75}
+.cs ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.cs li{position:relative;padding-left:22px;font-size:17px;line-height:1.7}
+.cs li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 10px rgba(255,255,255,.6)}
+.cs .todo{color:var(--dim);border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:14px 16px;font-size:15px}
+.case .draft{font-size:13px;color:var(--dim);margin:18px 0 0}
+.case-cta{margin-top:44px;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#141419,#0b0b0f);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.case-cta b{font-size:20px;font-weight:900}
+.case-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.case-nav a{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:16px;text-decoration:none;min-height:44px}
+.case-nav a:hover,.case-nav a:focus-visible{border-color:rgba(255,255,255,.4);outline:none}
+.case-nav small{display:block;color:var(--dim);font-size:12.5px}
+.case-nav strong{font-size:16px}
+.case-nav a:last-child{text-align:right}
+@media(max-width:600px){.cs{grid-template-columns:1fr;padding:26px 0}.case .pair{grid-template-columns:1fr 1fr;gap:8px}}
+</style>
+<section class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" tabindex="-1"></section>
+
+<footer>丁丁｜接案工程師・設計・AI 顧問　可遠端合作</footer>
+
+<style>
+.dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;display:none;gap:8px;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.dock.on{transform:none}
+.dock .btn{flex:1}
+@media(max-width:720px){.dock{display:flex}}
+</style>
+<div class="dock" id="dock">
+  <a class="btn solid" href="https://line.me/ti/p/~b10015040" target="_blank" rel="noopener">LINE 詢問丁丁</a>
+  <a class="btn" href="#work">作品</a>
+</div>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const words = ['WEBSITE','BACKEND','iOS APP','AI CONSULTING','DESIGN','FRONTEND'];
+document.getElementById('mq').innerHTML = [...words, ...words, ...words, ...words].map(w => `<span>${esc(w)}</span>`).join('');
+
+const services = [
+  ['網站設計與開發','官方網站、品牌首頁、一頁式網站，從畫面設計做到上線。','例：企業官網、活動首頁'],
+  ['後台系統與 Web App','會員、預約、點名、媒合平台，前端後端一手包。','例：Google Maps 媒合平台、舞蹈教室點名系統'],
+  ['iOS App','從想法、介面到上架 App Store 都能處理。','例：自己的 App「練舞筆記」'],
+  ['AI 導入顧問','幫傳統公司找出哪些流程能交給 AI，規劃之後實際做出工具。','適合：想用 AI 但不知道從哪開始的團隊'],
+  ['設計與雜項','名片、信封袋、海報，加上簡單的影片剪輯。','例：品牌印刷品、宣傳短片']
+];
+const ills = [
+  ['網站設計與開發','瀏覽器框裡的版面線稿，區塊依序被畫出來。',
+   `<rect class="s" x="60" y="40" width="240" height="160" rx="10" style="--l:820"/>
+    <line class="s" x1="60" y1="62" x2="300" y2="62" style="--l:240"/>
+    <circle class="d" cx="74" cy="51" r="2.5"/><circle class="d" cx="84" cy="51" r="2.5"/><circle class="d" cx="94" cy="51" r="2.5"/>
+    <rect class="s" x="78" y="78" width="120" height="14" rx="3" style="--l:270"/>
+    <rect class="s" x="78" y="100" width="80" height="8" rx="3" style="--l:180"/>
+    <rect class="s" x="78" y="124" width="64" height="58" rx="5" style="--l:250"/>
+    <rect class="s" x="150" y="124" width="64" height="58" rx="5" style="--l:250"/>
+    <rect class="s" x="222" y="124" width="64" height="58" rx="5" style="--l:250"/>
+    <rect class="s" x="216" y="78" width="70" height="30" rx="15" style="--l:200"/>
+    <path class="f" d="M318 110 C350 110 350 160 380 160"/>
+    <rect class="s" x="380" y="96" width="62" height="110" rx="10" style="--l:350"/>
+    <rect class="s" x="390" y="112" width="42" height="10" rx="3" style="--l:110"/>
+    <rect class="s" x="390" y="130" width="42" height="30" rx="4" style="--l:150"/>
+    <rect class="s" x="390" y="166" width="42" height="30" rx="4" style="--l:150"/>
+    <circle class="d p" cx="318" cy="110" r="3"/>`],
+  ['後台系統與 Web App','資料庫、伺服器到後台儀表板的資料流，節點一閃一閃像資料在跑。',
+   `<ellipse class="s" cx="96" cy="70" rx="40" ry="12" style="--l:260"/>
+    <path class="s" d="M56 70 V150 A40 12 0 0 0 136 150 V70" style="--l:300"/>
+    <path class="s" d="M56 98 A40 12 0 0 0 136 98 M56 124 A40 12 0 0 0 136 124" style="--l:200"/>
+    <rect class="s" x="196" y="78" width="70" height="88" rx="8" style="--l:330"/>
+    <line class="s" x1="208" y1="98" x2="254" y2="98" style="--l:50"/><line class="s" x1="208" y1="118" x2="254" y2="118" style="--l:50"/><line class="s" x1="208" y1="138" x2="254" y2="138" style="--l:50"/>
+    <circle class="d" cx="248" cy="98" r="2.5"/><circle class="d" cx="248" cy="118" r="2.5"/><circle class="d p" cx="248" cy="138" r="2.5"/>
+    <path class="f" d="M140 110 H192"/><path class="f" d="M270 120 H316"/>
+    <circle class="d p" cx="166" cy="110" r="3"/><circle class="d p" cx="294" cy="120" r="3"/>
+    <rect class="s" x="320" y="54" width="130" height="126" rx="10" style="--l:520"/>
+    <polyline class="s" points="334,150 358,128 380,138 404,100 436,84" style="--l:200"/>
+    <circle class="d" cx="358" cy="128" r="3"/><circle class="d" cx="380" cy="138" r="3"/><circle class="d" cx="404" cy="100" r="3"/><circle class="d p" cx="436" cy="84" r="3.5"/>
+    <line class="f" x1="334" y1="164" x2="436" y2="164"/><rect class="g" x="334" y="70" width="40" height="6" rx="3"/>`],
+  ['iOS App','手機畫面播放舞蹈影片，時間軸上有標記點——就是「練舞筆記」的樣子。',
+   `<rect class="s" x="185" y="24" width="110" height="200" rx="22" style="--l:640"/>
+    <rect class="s" x="222" y="34" width="36" height="8" rx="4" style="--l:90"/>
+    <rect class="s" x="197" y="54" width="86" height="92" rx="8" style="--l:360"/>
+    <circle class="s" cx="240" cy="84" r="9" style="--l:60"/>
+    <path class="s" d="M240 93 V118 M240 100 L222 110 M240 100 L258 92 M240 118 L228 138 M240 118 L254 136" style="--l:140"/>
+    <line class="s" x1="200" y1="162" x2="280" y2="162" style="--l:80"/>
+    <circle class="d" cx="214" cy="162" r="3"/><circle class="d p" cx="236" cy="162" r="3.5"/><circle class="d" cx="262" cy="162" r="3"/>
+    <rect class="s" x="200" y="176" width="80" height="10" rx="3" style="--l:180"/><rect class="s" x="200" y="194" width="56" height="10" rx="3" style="--l:130"/>
+    <path class="f" d="M110 90 C140 90 150 120 180 120"/><path class="f" d="M300 120 C330 120 340 150 370 150"/>
+    <circle class="s" cx="96" cy="90" r="14" style="--l:90"/><circle class="d" cx="96" cy="90" r="3"/>
+    <rect class="s" x="372" y="136" width="56" height="28" rx="14" style="--l:150"/><circle class="d p" cx="386" cy="150" r="3"/>`],
+  ['AI 導入顧問','雜亂的文件進到節點網路，整理成清楚的流程輸出。',
+   `<rect class="s" x="44" y="62" width="52" height="66" rx="5" style="--l:240" transform="rotate(-8 70 95)"/>
+    <rect class="s" x="60" y="92" width="52" height="66" rx="5" style="--l:240" transform="rotate(6 86 125)"/>
+    <line class="f" x1="70" y1="112" x2="100" y2="112"/><line class="f" x1="70" y1="124" x2="96" y2="124"/>
+    <path class="f" d="M118 120 H170"/>
+    <circle class="s" cx="200" cy="80" r="8" style="--l:55"/><circle class="s" cx="200" cy="160" r="8" style="--l:55"/>
+    <circle class="s" cx="250" cy="60" r="8" style="--l:55"/><circle class="s" cx="250" cy="120" r="10" style="--l:70"/><circle class="s" cx="250" cy="180" r="8" style="--l:55"/>
+    <circle class="s" cx="300" cy="90" r="8" style="--l:55"/><circle class="s" cx="300" cy="150" r="8" style="--l:55"/>
+    <path class="s" d="M207 76 L243 63 M207 84 L241 115 M207 156 L241 125 M207 164 L243 177 M258 63 L293 87 M259 117 L292 93 M259 123 L292 147 M258 177 L293 153" style="--l:420"/>
+    <circle class="d p" cx="250" cy="120" r="3.5"/><circle class="d" cx="200" cy="80" r="2.5"/><circle class="d" cx="300" cy="150" r="2.5"/>
+    <path class="f" d="M312 120 H350"/>
+    <rect class="s" x="356" y="70" width="96" height="26" rx="13" style="--l:220"/><rect class="s" x="356" y="107" width="96" height="26" rx="13" style="--l:220"/><rect class="s" x="356" y="144" width="96" height="26" rx="13" style="--l:220"/>
+    <circle class="d" cx="370" cy="83" r="3"/><circle class="d" cx="370" cy="120" r="3"/><circle class="d p" cx="370" cy="157" r="3"/>`],
+  ['設計與雜項','名片、信封袋、海報疊在一起，像攤在桌上的一套品牌印刷品。',
+   `<rect class="s" x="250" y="34" width="120" height="168" rx="4" style="--l:580" transform="rotate(5 310 118)"/>
+    <circle class="s" cx="312" cy="96" r="30" style="--l:190" transform="rotate(5 310 118)"/>
+    <line class="s" x1="270" y1="150" x2="350" y2="150" style="--l:80" transform="rotate(5 310 118)"/>
+    <line class="f" x1="270" y1="166" x2="330" y2="166" transform="rotate(5 310 118)"/>
+    <rect class="s" x="110" y="96" width="160" height="100" rx="4" style="--l:520" transform="rotate(-4 190 146)"/>
+    <path class="s" d="M110 96 L190 150 L270 96" style="--l:200" transform="rotate(-4 190 146)"/>
+    <rect class="s" x="70" y="56" width="110" height="64" rx="5" style="--l:350" transform="rotate(-10 125 88)"/>
+    <line class="s" x1="84" y1="78" x2="130" y2="78" style="--l:50" transform="rotate(-10 125 88)"/>
+    <line class="f" x1="84" y1="92" x2="150" y2="92" transform="rotate(-10 125 88)"/>
+    <line class="f" x1="84" y1="102" x2="140" y2="102" transform="rotate(-10 125 88)"/>
+    <circle class="d p" cx="160" cy="70" r="3"/><circle class="d" cx="312" cy="96" r="3"/>`]
+];
+document.getElementById('svc').innerHTML = services.map(([h,p,e], i) =>
+  `<article class="sv reveal"><svg class="art" viewBox="0 0 500 240" aria-hidden="true" style="--dl:${-i*0.9}s"><g>${ills[i][2]}</g></svg><h3>${esc(h)}</h3><p>${esc(p)}</p><span class="ex">${esc(e)}</span></article>`).join('');
+
+const nums = [[5,'+','年後端開發'],[2,'','年前端開發'],[1,'','年自學設計'],[4,'','間公司經歷']];
+document.getElementById('nums').innerHTML = nums.map(([n,s,l]) =>
+  `<div class="nm"><b data-n="${n}" data-s="${esc(s)}">0${esc(s)}</b><span>${esc(l)}</span></div>`).join('');
+
+const works = [
+  {id:'dance-note', tag:'iOS App', title:'練舞筆記', one:'在舞蹈影片上標記動作、寫筆記的 App，已上架 App Store。',
+   problem:'練舞時手機裡存了一堆影片，想複習某個動作，只能一直拖時間軸慢慢找，筆記也散在別的地方。',
+   how:['在影片的時間點上直接標記動作、寫下筆記','點一下標記就跳回那個片段，可以反覆看','從介面設計、開發到上架 App Store 一手完成']},
+  {id:'map-match', tag:'後台系統', title:'地圖媒合平台', one:'串接 Google Maps，依地點媒合需求與服務，含管理後台。',
+   problem:'需求方和服務方要靠地點配對，原本得人工比對地址，費時又容易漏掉。',
+   how:['把雙方都標在地圖上，距離一目了然','依地點自動推薦適合的配對','管理後台集中處理審核、紀錄與狀態']},
+  {id:'dance-attendance', tag:'後台系統', title:'舞蹈教室點名系統', one:'管理課程、學生與每堂點名紀錄的後台。',
+   problem:'每堂課點名靠紙本或群組訊息，月底要統計每個學生上了幾堂、剩幾堂，很花時間。',
+   how:['學生、課程、剩餘堂數集中在一個後台','上課時直接點名，系統自動扣堂、累計出席','老師與行政都能隨時查到最新狀態']},
+  {id:'website', tag:'網站設計', title:'官方網站與首頁', one:'企業官網與品牌首頁的設計和開發。',
+   problem:'品牌沒有像樣的官網，或是舊網站難更新、在手機上很難看，客戶看完記不住。',
+   how:['先抓品牌調性，從版面設計開始做','手機優先，確保在手機上看起來最好','上線後業主也能自己更新內容']},
+  {id:'chat', tag:'通訊系統', title:'企業聊天系統', one:'為公司打造的即時聊天功能。',
+   problem:'公司需要在自家系統裡和客戶即時溝通，不想把客戶導去外部通訊軟體，紀錄也難保存。',
+   how:['在既有系統裡加入即時聊天','訊息即時送達，並完整保留對話紀錄','依公司流程設計對話的分派與管理']},
+  {id:'print', tag:'平面設計', title:'名片・信封袋・海報', one:'品牌印刷品的整套設計。',
+   problem:'名片、信封、海報各自做、風格不一致，拿出去看起來不像同一個品牌。',
+   how:['先整理出一致的顏色、字體與版面規則','再套用到每一樣印刷品上','交付可直接送印的檔案']},
+  {id:'video', tag:'影音', title:'影片剪輯', one:'宣傳用的簡單影片剪輯。',
+   problem:'活動或課程需要宣傳短片，但手上只有零散的素材，也沒人會剪。',
+   how:['整理素材、抓出最有吸引力的片段','剪成適合社群平台的長度與比例','加上字幕與節奏，讓人願意看完']}
+];
+const strip = document.getElementById('strip');
+strip.innerHTML = works.map(w =>
+  `<a class="wk" href="#case-${w.id}"><div class="ph"><em>圖片待補</em></div><div class="tx"><span class="tag">${esc(w.tag)}</span><h3>${esc(w.title)}</h3><p>${esc(w.one)}</p><span class="more">看細節</span></div></a>`).join('');
+
+/* case pages: #case-<id> opens a full-screen detail view */
+const caseEl = document.getElementById('case');
+let lastFocus = null;
+function renderCase(i){
+  const w = works[i], prev = works[(i + works.length - 1) % works.length], next = works[(i + 1) % works.length];
+  caseEl.innerHTML = `
+    <div class="case-bar"><a class="btn" href="#work" id="case-close">返回作品</a><span>${i + 1} / ${works.length}</span></div>
+    <div class="case-in">
+      <span class="tag">${esc(w.tag)}</span>
+      <h1 id="case-title">${esc(w.title)}</h1>
+      <p class="one">${esc(w.one)}</p>
+      <div class="ph hero-ph"><em>主視覺圖片待補</em></div>
+      <div class="pair"><div class="ph"><em>細節圖待補</em></div><div class="ph"><em>細節圖待補</em></div></div>
+      <div class="cs"><h2>遇到的問題</h2><p>${esc(w.problem)}</p></div>
+      <div class="cs"><h2>我怎麼解決</h2><ul>${w.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul></div>
+      <div class="cs"><h2>成果</h2><p class="todo">待補：寫一個具體的改變，例如每月省下幾小時、多少人在用、上線後客人的反應。</p></div>
+      <p class="draft">問題與做法為暫定文字，請依實際案子修改。</p>
+      <div class="case-cta"><b>有類似的需求？</b><a class="btn solid mag" href="https://line.me/ti/p/~b10015040" target="_blank" rel="noopener">LINE 直接問</a></div>
+      <nav class="case-nav" aria-label="其他作品">
+        <a href="#case-${prev.id}"><small>上一個</small><strong>${esc(prev.title)}</strong></a>
+        <a href="#case-${next.id}"><small>下一個</small><strong>${esc(next.title)}</strong></a>
+      </nav>
+    </div>`;
+}
+function route(){
+  const m = location.hash.match(/^#case-([a-z-]+)$/), i = m ? works.findIndex(w => w.id === m[1]) : -1;
+  if (i >= 0) {
+    if (!caseEl.classList.contains('on')) lastFocus = document.activeElement;
+    renderCase(i); caseEl.scrollTop = 0;
+    caseEl.classList.add('on'); document.documentElement.classList.add('lock');
+    caseEl.focus({preventScroll:true});
+  } else if (caseEl.classList.contains('on')) {
+    caseEl.classList.remove('on'); document.documentElement.classList.remove('lock');
+    if (lastFocus) lastFocus.focus({preventScroll:true});
+  }
+}
+addEventListener('hashchange', route);
+addEventListener('keydown', e => { if (e.key === 'Escape' && caseEl.classList.contains('on')) location.hash = 'work'; });
+route();
+
+const tl = [
+  ['台灣科技大學 資訊工程系','本科資工畢業'],
+  ['四間公司，最後在外商 Arc（arc.dev）','全英文工作環境，同事可提供推薦'],
+  ['5–6 年後端、2 年前端、1 年自學設計','從資料庫到畫面都摸過'],
+  ['現在：自由接案 + AI 研究','把 AI 真正用進產品與公司流程']
+];
+document.getElementById('tl').innerHTML = tl.map(([b,s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+
+/* reveal on scroll */
+const revealObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 5) * 70 + 'ms'; revealObs.observe(el); });
+
+/* count up */
+const numObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; numObs.unobserve(e.target);
+  const b = e.target, n = +b.dataset.n, s = b.dataset.s, t0 = performance.now();
+  const step = now => { const k = Math.min((now - t0) / 1200, 1); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + s; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), {threshold:.6});
+document.querySelectorAll('.nm b').forEach(b => numObs.observe(b));
+
+/* spotlight on service cards (pointer devices) */
+document.getElementById('svc').addEventListener('pointermove', e => {
+  const c = e.target.closest('.sv'); if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px');
+});
+
+/* work strip: prev/next, arrow keys, centred card gets colour */
+const cards = [...strip.children];
+const go = d => { const w = cards[0].getBoundingClientRect().width + 14; strip.scrollBy({left: d * w, behavior:'smooth'}); };
+document.getElementById('prev').addEventListener('click', () => go(-1));
+document.getElementById('next').addEventListener('click', () => go(1));
+strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } });
+const litObs = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('lit', e.intersectionRatio > .85)), {root:strip, threshold:[0,.85,1]});
+cards.forEach(c => litObs.observe(c));
+
+/* copy LINE ID */
+const cb = document.getElementById('copyLine');
+cb.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('b10015040'); cb.textContent = '已複製'; }
+  catch { cb.textContent = 'ID：b10015040'; }
+  setTimeout(() => cb.textContent = '複製 ID', 1800);
+});
+
+/* magnetic buttons (mouse only) */
+if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.addEventListener('pointermove', e => {
+    const b = e.target.closest && e.target.closest('.btn');
+    document.querySelectorAll('.mag.pulled').forEach(x => { if (x !== b) { x.style.transform = ''; x.classList.remove('pulled'); } });
+    if (!b) return;
+    b.classList.add('mag', 'pulled');
+    const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .22}px, ${(e.clientY - r.top - r.height/2) * .35}px)`;
+  });
+}
+
+/* header + mobile dock */
+const hdr = document.getElementById('hdr'), dock = document.getElementById('dock');
+let pastHero = false, atContact = false;
+const upd = () => dock.classList.toggle('on', pastHero && !atContact);
+new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; hdr.classList.toggle('scrolled', pastHero); upd(); }, {threshold:.25}).observe(document.getElementById('top'));
+new IntersectionObserver(([e]) => { atContact = e.isIntersecting; upd(); }, {threshold:.2}).observe(document.getElementById('contact'));
+}
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const canvas = document.getElementById('gl');
+const hero = document.getElementById('top');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = innerWidth < 700;
+
+const renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance'});
+let dpr = Math.min(devicePixelRatio, mobile ? 1.5 : 2);
+renderer.setPixelRatio(dpr);
+renderer.setClearColor(0x050507, 1);
+renderer.autoClear = false;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
+const camBase = new THREE.Vector3(0, 2.6, 12);
+const target = new THREE.Vector3(0, mobile ? 3.6 : 2.95, 0);
+
+const COLS = mobile ? 150 : 300, ROWS = mobile ? 100 : 150, W = 64, D = 46;
+const pos = new Float32Array(COLS * ROWS * 3), rnd = new Float32Array(COLS * ROWS);
+let i = 0;
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+  pos[i*3] = (c / (COLS-1) - .5) * W; pos[i*3+1] = 0; pos[i*3+2] = 8 - (r / (ROWS-1)) * D;
+  rnd[i++] = Math.random();
+}
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+geo.setAttribute('aRnd', new THREE.BufferAttribute(rnd, 1));
+
+const noise = `
+vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1.0/6.0,1.0/3.0);const vec4 D=vec4(0.0,0.5,1.0,2.0);
+  vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.0-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+  float n_=0.142857142857;vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.0*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.0*x_);
+  vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.0-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.0+1.0;vec4 s1=floor(b1)*2.0+1.0;vec4 sh=-step(h,vec4(0.0));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);m=m*m;
+  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}`;
+
+const waveMat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  uniforms:{uTime:{value:0}, uPR:{value:dpr}, uSize:{value: mobile ? 44.0 : 30.0}, uMouse:{value:new THREE.Vector2()}},
+  vertexShader: noise + `
+    uniform float uTime, uPR, uSize; uniform vec2 uMouse;
+    attribute float aRnd;
+    varying float vAlpha; varying float vGlow; varying float vCrest;
+    void main(){
+      vec3 p = position; float t = uTime;
+      float breath = 0.8 + 0.2 * sin(t * 1.5708);
+      float h = 0.75 * sin(p.x * 0.18 + t * 0.55) * cos(p.z * 0.16 - t * 0.35)
+              + 0.55 * snoise(vec3(p.x * 0.07, p.z * 0.09, t * 0.12))
+              + 0.18 * sin(p.x * 0.5 + p.z * 0.3 + t * 1.1);
+      float md = distance(p.xz, vec2(uMouse.x * 14.0, -6.0 + uMouse.y * 6.0));
+      h += 0.45 * exp(-md * md * 0.02);
+      p.y = h * breath;
+      vCrest = smoothstep(-0.4, 1.1, p.y);
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_Position = projectionMatrix * mv;
+      float depth = -mv.z;
+      gl_PointSize = uSize * uPR * (0.55 + 0.6 * vCrest) * (0.7 + 0.6 * aRnd) / depth;
+      float far = 1.0 - smoothstep(18.0, 46.0, depth);
+      float side = 1.0 - smoothstep(18.0, 31.0, abs(p.x));
+      float nearF = smoothstep(2.0, 6.0, depth);
+      float tw = 0.75 + 0.25 * sin(t * 2.0 + aRnd * 40.0);
+      vAlpha = far * side * nearF * (0.35 + 0.65 * vCrest) * tw;
+      float sd = length(vec2(p.x * 0.55, (p.z + 9.0) * 0.9));
+      vGlow = 0.5 * exp(-sd * sd * 0.04);
+    }`,
+  fragmentShader: `
+    varying float vAlpha; varying float vGlow; varying float vCrest;
+    void main(){
+      float d = length(gl_PointCoord - 0.5);
+      float a = smoothstep(0.5, 0.08, d);
+      vec3 col = vec3(0.88, 0.9, 1.0);
+      float alpha = a * (vAlpha * 0.85 + vGlow * 0.5);
+      if (alpha < 0.004) discard;
+      gl_FragColor = vec4(col * (1.0 + vGlow * 0.6), alpha);
+    }`
+});
+scene.add(new THREE.Points(geo, waveMat));
+
+const DUST = mobile ? 120 : 420;
+const dPos = new Float32Array(DUST * 3), dRnd = new Float32Array(DUST);
+for (let k = 0; k < DUST; k++) {
+  dPos[k*3] = (Math.random() - .5) * 46; dPos[k*3+1] = Math.random() * 9 + 0.3; dPos[k*3+2] = 4 - Math.random() * 34; dRnd[k] = Math.random();
+}
+const dGeo = new THREE.BufferGeometry();
+dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+dGeo.setAttribute('aRnd', new THREE.BufferAttribute(dRnd, 1));
+const dustMat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  uniforms:{uTime:{value:0}, uPR:{value:dpr}},
+  vertexShader:`
+    uniform float uTime, uPR; attribute float aRnd; varying float vA;
+    void main(){
+      vec3 p = position;
+      p.y += mod(uTime * (0.08 + aRnd * 0.15) + aRnd * 9.0, 9.0) - 4.5;
+      p.x += sin(uTime * 0.3 + aRnd * 20.0) * 0.6;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = (10.0 + 18.0 * aRnd) * uPR / -mv.z;
+      vA = (0.25 + 0.6 * pow(0.5 + 0.5 * sin(uTime * (0.6 + aRnd) + aRnd * 30.0), 3.0)) * (1.0 - smoothstep(14.0, 40.0, -mv.z));
+    }`,
+  fragmentShader:`
+    varying float vA;
+    void main(){ float d = length(gl_PointCoord - 0.5); gl_FragColor = vec4(1.0, 0.93, 0.8, smoothstep(0.5, 0.0, d) * vA); }`
+});
+scene.add(new THREE.Points(dGeo, dustMat));
+
+const mouse = new THREE.Vector2(), smooth = new THREE.Vector2();
+
+/* ---------- centrepiece: dot amoeba, A1 or A4 picked at random on each visit ---------- */
+const roundDot = `float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.08, d);`;
+const VARIANTS = {
+  a1:{amp:.22, freq:.85, detail:.06, speed:1, breath:.03, dot:26, shell:0},
+  a4:{amp:.20, freq:.85, detail:.06, speed:1, breath:.03, dot:22, shell:1}
+};
+const forced = new URLSearchParams(location.search).get('blob');
+const vKey = VARIANTS[forced] ? forced : (Math.random() < .5 ? 'a1' : 'a4');
+const V = VARIANTS[vKey];
+document.documentElement.dataset.blob = vKey;
+
+const stage = new THREE.Scene();
+const cam2 = new THREE.PerspectiveCamera(35, 1, 0.1, 50); cam2.position.set(0, 0, 10);
+const HALF_H = 10 * Math.tan(THREE.MathUtils.degToRad(17.5));
+const shared = {uT:{value:0}, uAmp:{value:V.amp}, uFreq:{value:V.freq}, uDetail:{value:V.detail}, uBreath:{value:V.breath}, uM:{value:new THREE.Vector3()}, uIntro:{value:0}};
+const DISP = `
+  uniform float uT, uAmp, uFreq, uDetail, uBreath, uIntro; uniform vec3 uM;
+  vec3 disp(vec3 n, float seed){
+    float d = uAmp * snoise(n*uFreq + vec3(seed, 0.0, uT*0.22)) + uDetail * snoise(n*uFreq*2.2 + vec3(uT*0.3, seed, 0.0));
+    float ms = length(uM); if (ms > 0.0001) d += ms * pow(max(dot(n, uM/ms), 0.0), 4.0);
+    return n * (1.0 + d) * (1.0 + uBreath * sin(uT*1.5708));
+  }`;
+function dotsLayer(N, seed, scale){
+  const p = new Float32Array(N*3), r = new Float32Array(N), ga = Math.PI*(3 - Math.sqrt(5));
+  for (let k=0;k<N;k++){ const y = 1 - (k/(N-1))*2, rr = Math.sqrt(1-y*y), th = ga*k; p[k*3]=Math.cos(th)*rr; p[k*3+1]=y; p[k*3+2]=Math.sin(th)*rr; r[k]=Math.random(); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p,3)); g.setAttribute('aRnd', new THREE.BufferAttribute(r,1));
+  const m = new THREE.ShaderMaterial({transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    uniforms:Object.assign({uPR:{value:dpr}, uDot:{value:V.dot}, uAlpha:{value:1}, uScale:{value:scale}}, shared),
+    vertexShader: noise + DISP + `
+      uniform float uPR, uDot, uAlpha, uScale; attribute float aRnd; varying float vA;
+      void main(){
+        // intro: each dot drifts in from a scattered position
+        float k = clamp(uIntro*1.5 - aRnd*0.5, 0.0, 1.0); k = k*k*(3.0 - 2.0*k);
+        vec3 n = normalize(position);
+        vec3 p = disp(n, ${seed.toFixed(1)}) * uScale * mix(2.6 + aRnd, 1.0, k);
+        vec3 nv = normalize(normalMatrix * p);
+        vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv;
+        float bulge = length(p)/uScale - 0.85;
+        gl_PointSize = uDot * uPR * (0.7 + 0.6*aRnd) * (0.8 + 0.8*clamp(bulge, 0.0, 1.0)) / -mv.z;
+        vA = uAlpha * k * (0.15 + 0.85*smoothstep(-0.4, 0.9, nv.z)) * (0.8 + 0.2*sin(uT*2.0 + aRnd*30.0));
+      }`,
+    fragmentShader: `varying float vA; void main(){ ${roundDot} if (a*vA < 0.004) discard; gl_FragColor = vec4(0.95,0.95,1.0, a*vA); }`});
+  return new THREE.Points(g, m);
+}
+const holder = new THREE.Group(), spin = new THREE.Group(); stage.add(holder); holder.add(spin);
+const blobOuter = dotsLayer(mobile ? 1700 : 2600, 0, 1); spin.add(blobOuter);
+const blobInner = V.shell ? dotsLayer(mobile ? 500 : 800, 7, .5) : null;
+if (blobInner) { blobInner.material.uniforms.uAlpha.value = 0.9; spin.add(blobInner); }
+const haloMat = new THREE.ShaderMaterial({transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, uniforms:{uT:shared.uT, uIntro:shared.uIntro},
+  vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader:`uniform float uT, uIntro; varying vec2 vUv; void main(){ float d = length(vUv - 0.5)*2.0; float a = pow(max(1.0 - d, 0.0), 2.6) * 0.18 * (0.85 + 0.15*sin(uT*1.5708)) * uIntro; gl_FragColor = vec4(0.92,0.94,1.0, a); }`});
+const haloM = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 3.8), haloMat); haloM.renderOrder = -1; holder.add(haloM);
+const blobMats = [blobOuter.material].concat(blobInner ? [blobInner.material] : []);
+let halfW = HALF_H, centerY = 0, fit = 1, bt = 0;
+const local = new THREE.Vector2(), bulge = new THREE.Vector3(), q = new THREE.Quaternion();
+function blobFrame(dt){
+  bt += dt * V.speed;
+  shared.uT.value = reduce ? 6 : bt;
+  shared.uIntro.value = reduce ? 1 : Math.min(1, shared.uIntro.value + dt*0.55);
+  spin.rotation.y = bt*0.12; spin.rotation.x = Math.sin(bt*0.1)*0.3;
+  if (blobInner) blobInner.rotation.y = -bt*0.35;
+  holder.rotation.y = smooth.x*0.35; holder.rotation.x = -smooth.y*0.25;
+  local.set((mouse.x*halfW)/fit, (mouse.y*HALF_H - centerY)/fit);
+  const dl = local.length(), s = 0.28 * Math.exp(-dl*dl*0.35);
+  bulge.set(local.x, local.y, 0.8).normalize().multiplyScalar(s).applyQuaternion(q.copy(spin.quaternion).premultiply(holder.quaternion).invert());
+  shared.uM.value.lerp(bulge, 0.06);
+}
+
+hero.addEventListener('pointermove', e => {
+  const r = hero.getBoundingClientRect();
+  mouse.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1));
+});
+
+function resize(){
+  const w = hero.clientWidth, h = hero.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = w / h < 0.8 ? 68 : 55;
+  camera.updateProjectionMatrix();
+  cam2.aspect = w / h; cam2.updateProjectionMatrix();
+  halfW = HALF_H * w / h;
+  centerY = (1 - 2 * 0.25) * HALF_H;
+  fit = Math.min(0.66, halfW * 0.4);
+  holder.position.y = centerY; holder.scale.setScalar(fit);
+}
+const ro = new ResizeObserver(resize); ro.observe(hero); resize();
+
+const clock = new THREE.Clock();
+let elapsed = 0, running = false, frames = 0, last = performance.now(), slowSum = 0;
+function frame(){
+  if (!running) return;
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = reduce ? 6.0 : (elapsed += dt);
+  smooth.lerp(mouse, 0.04);
+  waveMat.uniforms.uTime.value = t; waveMat.uniforms.uMouse.value.copy(smooth);
+  dustMat.uniforms.uTime.value = t;
+  camera.position.set(camBase.x + smooth.x * 0.9, camBase.y + smooth.y * 0.35, camBase.z);
+  camera.lookAt(target);
+  blobFrame(reduce ? 0 : dt);
+  renderer.clear(); renderer.render(scene, camera); renderer.clearDepth(); renderer.render(stage, cam2);
+  if (!canvas.classList.contains('ready')) canvas.classList.add('ready');
+  const now = performance.now();
+  if (frames < 120) { slowSum += now - last; frames++;
+    if (frames === 120 && slowSum / 120 > 22 && dpr > 1) { dpr = 1; renderer.setPixelRatio(1); waveMat.uniforms.uPR.value = dustMat.uniforms.uPR.value = 1; blobMats.forEach(m => m.uniforms.uPR.value = 1); resize(); } }
+  last = now;
+  if (!reduce) requestAnimationFrame(frame);
+}
+function start(){ if (running) return; running = true; clock.getDelta(); last = performance.now(); frame(); }
+function stop(){ running = false; }
+document.addEventListener('visibilitychange', () => document.hidden || locked() ? stop() : start());
+let heroVisible = true;
+const locked = () => document.documentElement.classList.contains('lock');
+new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; heroVisible && !locked() ? start() : stop(); }).observe(hero);
+addEventListener('hashchange', () => locked() ? stop() : (heroVisible && start()));
+start();
+}
+</script>
+</body>
+</html>

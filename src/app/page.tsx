@@ -1,30 +1,45 @@
 import type { Metadata } from "next";
-import { SITE_DESCRIPTION, pageMetadata } from "@/lib/seo";
+import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import Magnetic from "@/components/Magnetic";
+import Reveal from "@/components/Reveal";
+import About from "@/features/home/About";
+import Contact from "@/features/home/Contact";
+import Hero from "@/features/home/Hero";
+import Marquee from "@/features/home/Marquee";
+import MobileDock from "@/features/home/MobileDock";
+import Numbers from "@/features/home/Numbers";
+import Services from "@/features/home/Services";
+import SiteHeader from "@/features/home/SiteHeader";
+import WorkStrip from "@/features/home/WorkStrip";
 import { personJsonLd, professionalServiceJsonLd } from "@/lib/jsonld";
-import Faq from "@/features/Home/Faq";
-import FeaturedProjects from "@/features/Home/FeaturedProjects";
-import Hero from "@/features/Home/Hero";
-import HowIUseAI from "@/features/Home/HowIUseAI";
-import Process from "@/features/Home/Process";
-import Services from "@/features/Home/Services";
-import TrustBoard from "@/features/Home/TrustBoard";
-import Contact from "@/features/Home/Contact";
+import { SITE_DESCRIPTION, SITE_OG_DESCRIPTION, SITE_OG_TITLE, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({ description: SITE_DESCRIPTION, path: "/" });
+export const metadata: Metadata = pageMetadata({
+  ogTitle: SITE_OG_TITLE,
+  description: SITE_DESCRIPTION,
+  ogDescription: SITE_OG_DESCRIPTION,
+  path: "/",
+});
 
 export default function Home() {
   return (
-    <main>
+    <>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [personJsonLd(), professionalServiceJsonLd()] }} />
-      <Hero />
-      <TrustBoard />
-      <Services />
-      <FeaturedProjects />
-      <HowIUseAI />
-      <Process />
-      <Faq />
-      <Contact />
-    </main>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <Marquee />
+        <Services />
+        <Numbers />
+        <WorkStrip />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+      <MobileDock />
+      <Reveal />
+      <Magnetic />
+    </>
   );
 }

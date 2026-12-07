@@ -1,0 +1,101 @@
+/* 服務卡片的循環動畫（設計檔只有線條畫出來和發光，這裡另外加）。卡片捲進畫面（.sv.in）、線條畫完後才開始。 */
+.sv .art .ln{fill:none;stroke:#f4f2ee;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.sv .art .dot{fill:#f4f2ee}
+
+/* iOS App：桌面 → 點開練舞筆記 → 小人跳舞、播放線往前跑 → 關掉回桌面，8 秒一輪 */
+.sv .art .ios-home,.sv .art .ios-app{opacity:0}
+.sv .art .ios-app{transform-box:view-box;transform-origin:242px 97px}
+.sv .art .ios-bg{fill:#111116;stroke:none}
+.sv .art .ios-tap{fill:none;stroke:#f4f2ee;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+.sv .art .ios-dancer,.sv .art .ios-arm-l,.sv .art .ios-arm-r,.sv .art .ios-leg-l,.sv .art .ios-leg-r,.sv .art .ios-head{transform-box:view-box}
+.sv .art .ios-arm-l,.sv .art .ios-arm-r{transform-origin:240px 94px}
+.sv .art .ios-leg-l,.sv .art .ios-leg-r{transform-origin:240px 112px}
+.sv .art .ios-dancer{transform-origin:240px 112px}
+.sv.in .art .ios-home{animation:pop .5s 1.8s forwards,ios-home 8s 2.4s infinite}
+.sv.in .art .ios-tap{animation:ios-tap 8s 2.4s infinite}
+.sv.in .art .ios-app{animation:ios-app 8s 2.4s infinite}
+.sv.in .art .ios-head{animation:ios-head 8s 2.4s infinite}
+.sv.in .art .ios-dancer{animation:ios-bob .5s 2.4s ease-in-out infinite alternate}
+.sv.in .art .ios-arm-l{animation:ios-arm-l .5s 2.4s ease-in-out infinite alternate}
+.sv.in .art .ios-arm-r{animation:ios-arm-r .5s 2.4s ease-in-out infinite alternate}
+.sv.in .art .ios-leg-l{animation:ios-leg-l .5s 2.4s ease-in-out infinite alternate}
+.sv.in .art .ios-leg-r{animation:ios-leg-r .5s 2.4s ease-in-out infinite alternate}
+.sv.in .art .ios-mark{animation:pulse 1s 2.4s ease-in-out infinite}
+@keyframes ios-home{0%,22%{opacity:1}30%,86%{opacity:0}94%,100%{opacity:1}}
+@keyframes ios-tap{0%,10%{opacity:0;transform:scale(.4)}13%{opacity:1;transform:scale(1)}20%,100%{opacity:0;transform:scale(2.6)}}
+@keyframes ios-app{0%,17%{opacity:0;transform:scale(.18)}28%{opacity:1;transform:scale(1)}84%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.18)}}
+@keyframes ios-head{0%,28%{transform:translateX(0)}84%,100%{transform:translateX(80px)}}
+@keyframes ios-bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes ios-arm-l{from{transform:rotate(-18deg)}to{transform:rotate(26deg)}}
+@keyframes ios-arm-r{from{transform:rotate(22deg)}to{transform:rotate(-24deg)}}
+@keyframes ios-leg-l{from{transform:rotate(8deg)}to{transform:rotate(-14deg)}}
+@keyframes ios-leg-r{from{transform:rotate(-12deg)}to{transform:rotate(10deg)}}
+
+/* 減少動態效果：直接停在 App 打開、小人站好的畫面 */
+@media (prefers-reduced-motion:reduce){.sv .art .ios-app{opacity:1;transform:none}.sv .art .ios-home{opacity:0}}
+
+/* 共用：亮起的色塊、游標。全部在線條畫完（2.4 秒）後開始循環 */
+.sv .art .hl{fill:rgba(244,242,238,.16);stroke:none;opacity:0}
+.sv .art .cur{fill:#111116;opacity:0}
+.sv .art .web-cur,.sv .art .be-run,.sv .art .ai-p1,.sv .art .ai-p2,.sv .art .be-pk1,.sv .art .be-pk2{transform-box:view-box;transform-origin:0 0;opacity:0}
+.sv .art .ai-n1,.sv .art .ai-n2,.sv .art .ai-n3{opacity:0}
+.sv .art .ai-b1,.sv .art .ai-b2,.sv .art .ai-b3{transform-box:fill-box;transform-origin:left center}
+
+/* 網站：游標點按鈕 → 三個區塊依序亮 → 手機版同步亮，7 秒一輪 */
+.sv.in .art .web-cur{animation:web-cur 7s 2.4s infinite}
+.sv.in .art .web-btn{animation:web-btn 7s 2.4s infinite}
+.sv.in .art .web-c1{animation:web-c1 7s 2.4s infinite}
+.sv.in .art .web-c2{animation:web-c2 7s 2.4s infinite}
+.sv.in .art .web-c3{animation:web-c3 7s 2.4s infinite}
+.sv.in .art .web-m0{animation:web-btn 7s 2.5s infinite}
+.sv.in .art .web-m1{animation:web-c1 7s 2.5s infinite}
+.sv.in .art .web-m2{animation:web-c2 7s 2.5s infinite}
+@keyframes web-cur{0%{opacity:0;transform:translate(330px,210px)}8%{opacity:1}20%{transform:translate(252px,96px)}23%{transform:translate(252px,96px) scale(.85)}26%{transform:translate(252px,96px)}36%{transform:translate(110px,152px)}46%{transform:translate(182px,152px)}56%{transform:translate(254px,152px)}70%{opacity:1}80%,100%{opacity:0;transform:translate(330px,210px)}}
+@keyframes web-btn{0%,22%{opacity:0}25%{opacity:1}40%,100%{opacity:0}}
+@keyframes web-c1{0%,33%{opacity:0}37%,72%{opacity:1}82%,100%{opacity:0}}
+@keyframes web-c2{0%,43%{opacity:0}47%,72%{opacity:1}82%,100%{opacity:0}}
+@keyframes web-c3{0%,53%{opacity:0}57%,72%{opacity:1}82%,100%{opacity:0}}
+
+/* 後台：光點從資料庫流到伺服器、再到儀表板，伺服器各列依序亮，光點沿折線往上爬，6 秒一輪 */
+.sv.in .art .be-pk1{animation:be-pk1 6s 2.4s infinite}
+.sv.in .art .be-pk2{animation:be-pk2 6s 2.4s infinite}
+.sv.in .art .be-r1{animation:be-r 6s 2.4s infinite}
+.sv.in .art .be-r2{animation:be-r 6s 2.7s infinite}
+.sv.in .art .be-r3{animation:be-r 6s 3s infinite}
+.sv.in .art .be-run{animation:be-run 6s 2.4s infinite}
+@keyframes be-pk1{0%{opacity:0;transform:translate(0,0)}4%{opacity:1}22%{opacity:1;transform:translate(52px,0)}26%,100%{opacity:0;transform:translate(52px,0)}}
+@keyframes be-pk2{0%,34%{opacity:0;transform:translate(0,0)}38%{opacity:1}54%{opacity:1;transform:translate(46px,0)}58%,100%{opacity:0;transform:translate(46px,0)}}
+@keyframes be-r{0%,22%{opacity:0}26%{opacity:1}36%,100%{opacity:0}}
+@keyframes be-run{0%,58%{opacity:0;transform:translate(334px,150px)}61%{opacity:1;transform:translate(334px,150px)}68%{transform:translate(358px,128px)}74%{transform:translate(380px,138px)}82%{transform:translate(404px,100px)}90%{opacity:1;transform:translate(436px,84px)}96%,100%{opacity:0;transform:translate(436px,84px)}}
+
+/* AI：文件飛進節點網路 → 節點一層層亮 → 右邊三條流程依序填滿，7 秒一輪 */
+.sv.in .art .ai-p1{animation:ai-p1 7s 2.4s infinite}
+.sv.in .art .ai-p2{animation:ai-p2 7s 2.4s infinite}
+.sv.in .art .ai-n1{animation:ai-n1 7s 2.4s infinite}
+.sv.in .art .ai-n2{animation:ai-n2 7s 2.4s infinite}
+.sv.in .art .ai-n3{animation:ai-n3 7s 2.4s infinite}
+.sv.in .art .ai-b1{animation:ai-b1 7s 2.4s infinite}
+.sv.in .art .ai-b2{animation:ai-b2 7s 2.4s infinite}
+.sv.in .art .ai-b3{animation:ai-b3 7s 2.4s infinite}
+@keyframes ai-p1{0%{opacity:0;transform:translate(62px,70px) rotate(-8deg)}6%{opacity:1}22%{opacity:1;transform:translate(184px,108px) rotate(0) scale(.5)}26%,100%{opacity:0;transform:translate(184px,108px) scale(.3)}}
+@keyframes ai-p2{0%,8%{opacity:0;transform:translate(78px,120px) rotate(6deg)}14%{opacity:1}30%{opacity:1;transform:translate(184px,150px) rotate(0) scale(.5)}34%,100%{opacity:0;transform:translate(184px,150px) scale(.3)}}
+@keyframes ai-n1{0%,26%{opacity:0}31%,80%{opacity:1}88%,100%{opacity:0}}
+@keyframes ai-n2{0%,36%{opacity:0}41%,80%{opacity:1}88%,100%{opacity:0}}
+@keyframes ai-n3{0%,46%{opacity:0}51%,80%{opacity:1}88%,100%{opacity:0}}
+@keyframes ai-b1{0%,54%{opacity:1;transform:scaleX(0)}62%,80%{opacity:1;transform:scaleX(1)}88%,100%{opacity:0;transform:scaleX(1)}}
+@keyframes ai-b2{0%,60%{opacity:1;transform:scaleX(0)}68%,80%{opacity:1;transform:scaleX(1)}88%,100%{opacity:0;transform:scaleX(1)}}
+@keyframes ai-b3{0%,66%{opacity:1;transform:scaleX(0)}74%,80%{opacity:1;transform:scaleX(1)}88%,100%{opacity:0;transform:scaleX(1)}}
+
+/* 印刷品：三樣東西輕輕浮動，信封蓋子開合，海報的圓圈擴散一圈光，6 秒一輪 */
+.sv .art .pr-poster,.sv .art .pr-env,.sv .art .pr-card,.sv .art .pr-ring{transform-box:fill-box;transform-origin:center}
+.sv .art .pr-open,.sv .art .pr-ring{opacity:0}
+.sv.in .art .pr-poster{animation:pr-float 6s 2.4s ease-in-out infinite}
+.sv.in .art .pr-env{animation:pr-float 6s 3.2s ease-in-out infinite}
+.sv.in .art .pr-card{animation:pr-float 6s 2.8s ease-in-out infinite}
+.sv.in .art .pr-flap{animation:pr-flap 6s 2.4s infinite}
+.sv.in .art .pr-open{animation:pr-open 6s 2.4s infinite}
+.sv.in .art .pr-ring{animation:pr-ring 6s 2.4s ease-out infinite}
+@keyframes pr-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pr-flap{0%,20%{opacity:1}26%,62%{opacity:0}68%,100%{opacity:1}}
+@keyframes pr-open{0%,20%{opacity:0}26%,62%{opacity:1}68%,100%{opacity:0}}
+@keyframes pr-ring{0%,40%{opacity:0;transform:scale(1)}44%{opacity:.9}70%,100%{opacity:0;transform:scale(1.55)}}

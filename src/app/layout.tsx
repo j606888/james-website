@@ -1,44 +1,39 @@
-import type { Metadata } from "next";
-// Self-hosted via Fontsource: next/font/google fetches from Google at build time,
-// and Google serves extensionless font URLs to Vercel's build machines, which crashes its loader.
-import "@fontsource/noto-sans-tc/400.css";
-import "@fontsource/noto-sans-tc/500.css";
-import "@fontsource/noto-sans-tc/700.css";
-import "@fontsource/noto-sans-tc/900.css";
-import "@fontsource/overpass/latin-400.css";
-import "@fontsource/overpass/latin-600.css";
-import "@fontsource/overpass/latin-800.css";
-import "./globals.css";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
-import Navbar from "@/features/Navbar";
-import SiteFooter from "@/components/SiteFooter";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
+import "./globals.css";
+
+// Subsets made by scripts/fonts.mjs (only the characters the site uses). Run `yarn fonts` after changing copy.
+const noto = localFont({
+  src: "../fonts/noto-sans-tc.woff2",
+  weight: "400 900",
+  display: "swap",
+  variable: "--noto",
+  fallback: ["PingFang TC", "Microsoft JhengHei", "system-ui", "sans-serif"],
+});
+const inter = localFont({
+  src: "../fonts/inter-tight.woff2",
+  weight: "500 800",
+  display: "swap",
+  variable: "--inter",
+  fallback: ["system-ui", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: SITE_TITLE,
-    template: `%s｜${SITE_NAME}`,
-  },
+  title: { default: SITE_TITLE, template: `%s｜${SITE_NAME}` },
   description: SITE_DESCRIPTION,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: "#050507" };
+
+export default function RootLayout({ children, modal }: { children: React.ReactNode; modal: React.ReactNode }) {
   return (
-    <html
-      lang="zh-Hant-TW"
-      data-scroll-behavior="smooth"
-    >
-      <body
-        className="antialiased"
-      >
-        <Navbar />
+    <html lang="zh-Hant" data-scroll-behavior="smooth" className={`${noto.variable} ${inter.variable}`}>
+      <body>
         {children}
-        <SiteFooter />
+        {modal}
         <Analytics />
       </body>
     </html>

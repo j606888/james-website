@@ -1,0 +1,20 @@
+/* 設計檔沒處理到、這次補上的狀態。設計本身請改 design.css。 */
+
+/* reduced-motion 時關掉了淡入動畫，首屏文字要直接顯示（設計檔裡會一直是透明的） */
+@media (prefers-reduced-motion:reduce){.hi,.hero h1,.sub,.cta{opacity:1}}
+
+/* 卡片以外的照片（作品內頁、個人照）：捲到畫面中間或滑鼠移上去時恢復彩色 */
+.ph.lit img,.ph:hover img{filter:none}
+
+/* 作品內頁直接打開網址時，是一般頁面而不是蓋在首頁上的全螢幕層 */
+.case.case-page{position:relative;inset:auto;z-index:auto;opacity:1;visibility:visible;transform:none;overflow:visible;min-height:100svh}
+
+/* 成果：使用者回饋與相關連結 */
+.cs blockquote{margin:18px 0 0;padding:2px 0 2px 18px;border-left:1px solid rgba(255,255,255,.35);color:var(--dim);font-size:16px;line-height:1.75}
+.cs .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:18px 0 0;font-size:14px;color:var(--dim)}
+.cs .links a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding:6px 0 2px}
+.cs .links a:hover,.cs .links a:focus-visible{color:var(--ink);border-color:var(--ink);outline:none}
+
+/* 找不到頁面／錯誤頁 */
+.lost{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:40px 20px}
+.lost p{margin:0;color:var(--dim)}
