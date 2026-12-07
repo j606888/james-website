@@ -13,6 +13,8 @@ const nextConfig = {
       { source: "/projects", destination: "/#work", permanent: true },
       { source: "/projects/:slug", destination: "/#work", permanent: true },
       { source: "/about", destination: "/#about", permanent: true },
+      // Works taken off the site.
+      { source: "/work/dance-studio-websites", destination: "/#work", permanent: true },
     ];
   },
 };

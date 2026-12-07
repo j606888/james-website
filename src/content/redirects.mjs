@@ -3,10 +3,10 @@
 export const OLD_PROJECT_SLUGS = {
   "dance-notes": "dance-note",
   eagletrade: "eagletrade",
-  "12-street": "12-street",
+  "12-street": "photo-studio",
   googoocard: "googoocard",
   jinnhorng: "jinnhorng",
   "sd-event": "sd-event",
-  "dance-studio-websites": "dance-studio-websites",
+  "dance-studio-websites": null,
   "claude-office": null,
 };
