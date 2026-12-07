@@ -9,6 +9,7 @@ import Hero from "@/features/home/Hero";
 import Marquee from "@/features/home/Marquee";
 import MobileDock from "@/features/home/MobileDock";
 import Numbers from "@/features/home/Numbers";
+import Plans from "@/features/home/Plans";
 import Services from "@/features/home/Services";
 import SiteHeader from "@/features/home/SiteHeader";
 import WorkStrip from "@/features/home/WorkStrip";
@@ -34,6 +35,7 @@ export default function Home() {
         <Numbers />
         <WorkStrip />
         <About />
+        <Plans />
         <Contact />
       </main>
       <Footer />
