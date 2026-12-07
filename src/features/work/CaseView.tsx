@@ -3,6 +3,9 @@ import Photo from "@/components/Photo";
 import { CONTACT } from "@/content/site";
 import { WORKS, type Work } from "@/content/works";
 
+/** Links off the site open in a new tab; ones to our own pages (e.g. /shark) stay in this tab. */
+const external = (url: string) => (url.startsWith("/") ? {} : { target: "_blank", rel: "noopener" });
+
 /** Body of a work page: shared by the overlay (opened from the home page) and the standalone /work/<slug> page. */
 export default function CaseView({ work, closeHref = "/#work", onClose }: { work: Work; closeHref?: string; onClose?: () => void }) {
   // By slug: the overlay gets a serialised copy of the work, not the same object.
@@ -27,7 +30,7 @@ export default function CaseView({ work, closeHref = "/#work", onClose }: { work
         <h1 id="case-title">{work.title}</h1>
         <p className="one">{work.one}</p>
         {work.cta && (
-          <a className="btn solid case-get" href={work.cta.url} target="_blank" rel="noopener">{work.cta.label}</a>
+          <a className="btn solid case-get" href={work.cta.url} {...external(work.cta.url)}>{work.cta.label}</a>
         )}
         <Photo className="hero-ph" src={work.images.hero} alt={work.images.alt} width={1600} height={900} missing="主視覺圖片待補" priority zoomable />
         <div className="pair">
@@ -52,7 +55,7 @@ export default function CaseView({ work, closeHref = "/#work", onClose }: { work
             {work.links.length > 0 && (
               <p className="links">
                 {work.links.map((l) => (
-                  <a key={l.url} href={l.url} target="_blank" rel="noopener">{l.label}</a>
+                  <a key={l.url} href={l.url} {...external(l.url)}>{l.label}</a>
                 ))}
               </p>
             )}
