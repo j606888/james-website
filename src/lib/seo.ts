@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://hello-world.j606888.com";
-export const SITE_NAME = "李彥增（丁丁）";
-export const SITE_TITLE = "李彥增（丁丁）｜台南接案工程師";
-export const SITE_DESCRIPTION =
-  "台南全端工程師丁丁（李彥增），用 AI 加速，用一人工作室的預算做出 App 等級的品質。App、網站、後台系統、LINE 機器人，從需求討論、設計到上線一手包辦。";
-
-/** The site-wide share image (src/app/opengraph-image.tsx). Pages with their own image file override it. */
-export const SITE_IMAGE_ALT = "李彥增（丁丁）｜台南接案工程師：有點子嗎？我幫你把它做出來。";
-
-const SITE_IMAGE = {
-  url: "/opengraph-image",
-  width: 1200,
-  height: 630,
-  alt: SITE_IMAGE_ALT,
-};
+export const SITE_NAME = "丁丁";
+export const SITE_TITLE = "丁丁的網站";
+export const SITE_OG_TITLE = "丁丁的網站｜接案工程師";
+export const SITE_DESCRIPTION = "丁丁｜接案的全端工程師。網站、後台系統、iOS App、AI 導入，從設計到上線一個人包辦。";
+export const SITE_OG_DESCRIPTION = "網站、後台系統、iOS App、AI 導入，從設計到上線一個人包辦。";
 
 /** Absolute URL on the site. The home page is the bare origin, matching what Next emits for canonical/og:url. */
 export function absoluteUrl(path: string): string {
@@ -23,35 +14,29 @@ export function absoluteUrl(path: string): string {
 
 /**
  * Per-page metadata. Next replaces (not merges) a parent's openGraph/twitter,
- * so every page builds the whole block through here.
+ * so every page builds the whole block through here. The share image comes from
+ * the route's own opengraph-image file, which Next adds by itself.
  */
 export function pageMetadata({
   title,
+  ogTitle,
   description,
+  ogDescription,
   path,
-  image,
 }: {
+  /** <title>; the layout's template adds 「｜丁丁」. Omit for the home page. */
   title?: string;
+  ogTitle: string;
   description: string;
+  ogDescription?: string;
   path: string;
-  /** Own share image (an opengraph-image route); defaults to the site image. */
-  image?: { url: string; alt: string };
 }): Metadata {
-  const images = [image ? { ...SITE_IMAGE, ...image } : SITE_IMAGE];
-  const fullTitle = title ? `${title}｜${SITE_NAME}` : SITE_TITLE;
+  const og = { title: ogTitle, description: ogDescription ?? description };
   return {
     ...(title ? { title } : {}),
     description,
     alternates: { canonical: path },
-    openGraph: {
-      type: "website",
-      locale: "zh_TW",
-      siteName: SITE_NAME,
-      url: path,
-      title: fullTitle,
-      description,
-      images,
-    },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images },
+    openGraph: { type: "website", locale: "zh_TW", siteName: SITE_NAME, url: path, ...og },
+    twitter: { card: "summary_large_image", ...og },
   };
 }
