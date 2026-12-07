@@ -70,3 +70,33 @@ html.zoom-lock{overflow:hidden}
 .case-bar-r{display:flex;align-items:center;gap:12px}
 @media(max-width:600px){.case-overlay .case-sheet{margin-top:44px;min-height:calc(100% - 44px);border-radius:18px 18px 0 0}.case-overlay .case-bar{border-radius:18px 18px 0 0}}
 
+/* 有想法直接聊：給不認識丁丁、不知道怎麼開始的人填的表單。沿用聯絡卡片的框線、底色和金色小標 */
+.inq-wrap{max-width:760px;margin:56px auto 0;text-align:left}
+.inq-wrap>h3{margin:0;font-size:clamp(22px,3.4vw,28px);font-weight:900;letter-spacing:.02em;text-align:center}
+.inq-wrap>p{margin:8px 0 22px;color:var(--dim);font-size:15px;text-align:center}
+.inq{position:relative;display:grid;gap:22px;padding:clamp(20px,4vw,32px);border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.inq fieldset{margin:0;padding:0;border:0}
+.inq legend,.inq-label{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;padding:0;font-size:15px;font-weight:700}
+.inq legend b,.inq-label b{font:700 12px/1 var(--inter),sans-serif;letter-spacing:.08em;color:var(--gold)}
+.inq legend i{font-style:normal;font-weight:400;font-size:13px;color:var(--dim)}
+.inq-kinds{display:flex;flex-wrap:wrap;gap:8px}
+.inq-kind{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:500 15px/1 var(--noto),sans-serif;cursor:pointer;transition:border-color .25s,background .25s,color .25s}
+.inq-kind:hover{border-color:rgba(255,255,255,.4)}
+.inq-kind[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#050507}
+.inq-field{display:block}
+.inq input,.inq textarea{display:block;width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:var(--ink);font:16px/1.6 var(--noto),system-ui,sans-serif;transition:border-color .25s,background .25s}
+.inq textarea{resize:vertical;min-height:120px}
+.inq input::placeholder,.inq textarea::placeholder{color:rgba(244,242,238,.35)}
+.inq input:focus,.inq textarea:focus{outline:none;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.05)}
+.inq [aria-invalid="true"]{border-color:#e7836f}
+.inq-err{display:block;margin-top:8px;color:#f0a08f;font-size:13.5px}
+.inq-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.inq-trap{position:absolute!important;left:-9999px;width:1px!important;height:1px;opacity:0}
+.inq-foot{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.inq-foot p{margin:0;color:var(--dim);font-size:13px}
+.inq-foot .inq-err{margin:0}
+.inq .btn[disabled]{opacity:.6;cursor:progress}
+.inq-done{text-align:center;padding:40px 24px}
+.inq-done strong{font-size:22px}
+.inq-done p{margin:8px 0 0;color:var(--dim)}
+@media(max-width:600px){.inq-row{grid-template-columns:1fr}.inq-foot .btn{width:100%}}

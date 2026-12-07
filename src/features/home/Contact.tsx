@@ -1,5 +1,6 @@
 import { CONTACT } from "@/content/site";
 import CopyLineButton from "./CopyLineButton";
+import InquiryForm from "./InquiryForm";
 
 export default function Contact() {
   return (
@@ -23,6 +24,11 @@ export default function Contact() {
           <strong>{CONTACT.email}</strong>
           <span className="go">寄信給我</span>
         </a>
+      </div>
+      <div className="inq-wrap reveal">
+        <h3>不知道怎麼開口？填這個就好</h3>
+        <p>不用懂技術，選個大概、說說你的狀況，我會主動聯絡你。</p>
+        <InquiryForm />
       </div>
     </section>
   );
