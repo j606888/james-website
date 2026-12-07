@@ -17,16 +17,22 @@ export default function CaseView({ work, closeHref = "/#work", onClose }: { work
         ) : (
           <Link className="btn" href={closeHref} id="case-close">返回作品</Link>
         )}
-        <span>{i + 1} / {WORKS.length}</span>
+        <div className="case-bar-r">
+          <span>{i + 1} / {WORKS.length}</span>
+          {onClose && <button className="btn" type="button" onClick={onClose}>關閉</button>}
+        </div>
       </div>
       <div className="case-in">
         <span className="tag">{work.tag}</span>
         <h1 id="case-title">{work.title}</h1>
         <p className="one">{work.one}</p>
-        <Photo className="hero-ph" src={work.images.hero} alt={work.images.alt} width={1600} height={900} missing="主視覺圖片待補" priority />
+        {work.cta && (
+          <a className="btn solid case-get" href={work.cta.url} target="_blank" rel="noopener">{work.cta.label}</a>
+        )}
+        <Photo className="hero-ph" src={work.images.hero} alt={work.images.alt} width={1600} height={900} missing="主視覺圖片待補" priority zoomable />
         <div className="pair">
           {details.map((src, k) => (
-            <Photo key={k} src={src} alt={`${work.title} 細節 ${k + 1}`} width={800} height={600} missing="細節圖待補" />
+            <Photo key={k} src={src} alt={work.images.detailAlts?.[k] ?? `${work.title} 細節 ${k + 1}`} width={800} height={600} missing="細節圖待補" zoomable />
           ))}
         </div>
         <div className="cs"><h2>遇到的問題</h2><p>{work.problem}</p></div>
@@ -35,9 +41,9 @@ export default function CaseView({ work, closeHref = "/#work", onClose }: { work
           <ul>{work.how.map((h) => <li key={h}>{h}</li>)}</ul>
         </div>
         <div className="cs">
-          <h2>成果</h2>
+          <h2>{work.results === null && !work.testimonials?.length ? "實際成品" : "成果"}</h2>
           <div>
-            {work.results.length ? (
+            {work.results === null ? null : work.results.length ? (
               <ul>{work.results.map((r) => <li key={r}>{r}</li>)}</ul>
             ) : (
               <p className="todo">待補：寫一個具體的改變，例如每月省下幾小時、多少人在用、上線後客人的反應。</p>

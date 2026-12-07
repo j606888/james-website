@@ -49,3 +49,8 @@ next-env.d.ts
 
 # font sources (yarn fonts downloads them)
 /assets/fonts/
+
+# raw screenshots behind the work photos: may show real names / contacts, keep them local
+/assets/work/src/
+# local browser-automation scratch
+/.playwright-cli/

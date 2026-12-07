@@ -1,7 +1,10 @@
 // Hero WebGL scene: dot-grid sea, floating dust, and the dot amoeba in the middle.
 // Ported from design/dingding-homepage.html (the <script type="module"> block). Shaders and every
 // animation parameter are copied as-is — change the design file first if anything here should move.
-// Differences from the design are only in plumbing:
+// Differences from the design:
+//   - layout follows the text instead of fixed fractions, so every screen shape works: the amoeba is
+//     centred and sized to the gap between the header and the hero text, and the camera tilts so the
+//     wave starts just below the buttons (design: blob at 25% height, camera target y 2.95 / 3.6);
 //   - wrapped in mountHero() with a dispose function for React;
 //   - shaders compile with compileAsync before the first frame, so they don't block the page;
 //   - drawing runs only while the tab is visible, the hero is on screen AND no case page is open
@@ -47,7 +50,7 @@ renderer.autoClear = false;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
 const camBase = new THREE.Vector3(0, 2.6, 12);
-const target = new THREE.Vector3(0, mobile ? 3.6 : 2.95, 0);
+const target = new THREE.Vector3(0, mobile ? 3.6 : 2.95, 0); // re-aimed in resize()
 
 const COLS = mobile ? 150 : 300, ROWS = mobile ? 100 : 150, W = 64, D = 46;
 const pos = new Float32Array(COLS * ROWS * 3), rnd = new Float32Array(COLS * ROWS);
@@ -201,6 +204,13 @@ const onPointer = (e: PointerEvent) => {
 };
 hero.addEventListener('pointermove', onPointer);
 
+// Where the wave's visible top edge is (calibrated against the design's own framing).
+const WAVE_TOP = new THREE.Vector3(0, 0.6, -22), probe = new THREE.Vector3();
+function waveTopPx(ty: number, h: number){
+  camera.position.copy(camBase); camera.lookAt(0, ty, 0); camera.updateMatrixWorld();
+  probe.copy(WAVE_TOP).project(camera);
+  return (1 - (probe.y + 1) / 2) * h;
+}
 function resize(){
   const w = hero.clientWidth, h = hero.clientHeight;
   renderer.setSize(w, h, false);
@@ -209,11 +219,20 @@ function resize(){
   camera.updateProjectionMatrix();
   cam2.aspect = w / h; cam2.updateProjectionMatrix();
   halfW = HALF_H * w / h;
-  centerY = (1 - 2 * 0.25) * HALF_H;
-  fit = Math.min(0.66, halfW * 0.4);
+  // Layout positions (offsetTop ignores the text's entrance transform).
+  const hdr = document.getElementById('hdr'), hi = hero.querySelector<HTMLElement>('.hi'), cta = hero.querySelector<HTMLElement>('.cta');
+  const gapTop = (hdr ? hdr.offsetHeight : 64) + 8, gapBot = hi ? hi.offsetTop - 18 : h * 0.5;
+  const k = 2 * HALF_H / h; // world units per CSS pixel on the blob's plane
+  centerY = HALF_H - ((gapTop + gapBot) / 2) * k;
+  fit = Math.max(0.12, Math.min(0.66, halfW * 0.4, ((gapBot - gapTop) / 2) * k / 1.35));
   holder.position.y = centerY; holder.scale.setScalar(fit);
+  // Tilt the camera so the wave starts a little below the buttons.
+  const want = (cta ? cta.offsetTop + cta.offsetHeight : h * 0.66) + h * 0.05;
+  let lo = 0, hi2 = 20;
+  for (let n = 0; n < 24; n++) { const mid = (lo + hi2) / 2; if (waveTopPx(mid, h) < want) lo = mid; else hi2 = mid; }
+  target.y = (lo + hi2) / 2;
 }
-const ro = new ResizeObserver(resize); ro.observe(hero); resize();
+const ro = new ResizeObserver(resize); ro.observe(hero); const hc = hero.querySelector('.hc'); if (hc) ro.observe(hc); resize();
 
 const clock = new THREE.Clock();
 let elapsed = 0, running = false, frames = 0, last = performance.now(), slowSum = 0, raf = 0;
