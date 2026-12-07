@@ -64,7 +64,7 @@ export const WORKS: Work[] = [
       "同桌即時對戰，可以聊天、丟表情、開麥克風講話",
       "電腦和手機各有專屬版面，iPhone App 用 TestFlight 發給朋友",
     ],
-    results: [],
+    results: null,
     links: [{ label: "網站", url: "https://ding-vegas.vercel.app/" }],
     images: {
       card: "/work/ding-vegas/card.webp",

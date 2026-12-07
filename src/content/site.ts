@@ -11,8 +11,8 @@ export const CONTACT = {
 
 export const HERO = {
   hi: "我是丁丁｜接案工程師",
-  title: "一起做點沒看過的東西。",
-  sub: "網站、後台系統、iOS App、AI 導入，從設計到上線一個人包辦。",
+  title: "一起做點沒看過的東西",
+  sub: "網站、後台系統、iOS App、AI 導入，從設計到上線一個人包辦",
 } as const;
 
 export const MARQUEE_WORDS = ["WEBSITE", "BACKEND", "iOS APP", "AI CONSULTING", "DESIGN", "FRONTEND"];

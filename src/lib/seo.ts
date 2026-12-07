@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://hello-world.j606888.com";
 export const SITE_NAME = "丁丁";
-export const SITE_TITLE = "丁丁的網站";
-export const SITE_OG_TITLE = "丁丁的網站｜接案工程師";
+export const SITE_TITLE = "丁丁｜接案做網站、系統和 App";
+export const SITE_OG_TITLE = "丁丁｜接案做網站、系統和 App";
 export const SITE_DESCRIPTION = "丁丁｜接案的全端工程師。網站、後台系統、iOS App、AI 導入，從設計到上線一個人包辦。";
-export const SITE_OG_DESCRIPTION = "網站、後台系統、iOS App、AI 導入，從設計到上線一個人包辦。";
+// LINE shows about two short lines of this, so it stays under ~30 characters.
+export const SITE_OG_DESCRIPTION = "從設計到上線一個人包辦，先聊不收費。";
 
 /** Absolute URL on the site. The home page is the bare origin, matching what Next emits for canonical/og:url. */
 export function absoluteUrl(path: string): string {
