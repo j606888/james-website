@@ -24,7 +24,8 @@ describe("workJsonLd", () => {
       url: "https://hello-world.j606888.com/work/eagletrade",
       image: "https://hello-world.j606888.com/work/eagletrade/hero.webp",
     });
-    expect("image" in workJsonLd(WORKS[0])).toBe(false);
+    const noHero = { ...eagle, images: { ...eagle.images, hero: undefined } };
+    expect("image" in workJsonLd(noHero)).toBe(false);
   });
 });
 
