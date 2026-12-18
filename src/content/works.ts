@@ -81,9 +81,9 @@ export const WORKS: Work[] = [
     one: "幫企業找陌生開發對象：地圖搜公司、找聯絡人、管理名單、自動排程。",
     problem: "做陌生開發時，找目標公司和窗口很花時間，資料也很分散。",
     how: [
-      "輸入公司網址，找出聯絡人、職稱和信箱，附 AI 公司摘要",
+      "輸入目標公司，快速找到該聯絡的窗口",
       "在地圖上用關鍵字，找出特定地區的公司",
-      "客戶管理、Excel 批量搜尋、信箱驗證，一個後台搞定",
+      "名單管理、批量搜尋、自動排程，一個後台搞定",
     ],
     results: ["462 家企業客戶使用中", "從零打造，合作兩三年"],
     links: [{ label: "馬太網路", url: "https://matthewpi.com/" }],
@@ -91,8 +91,8 @@ export const WORKS: Work[] = [
       card: "/work/eagletrade/card.webp",
       hero: "/work/eagletrade/hero.webp",
       details: ["/work/eagletrade/detail-1.webp", "/work/eagletrade/detail-2.webp"],
-      detailAlts: ["搜尋聯絡人：輸入公司網址開始", "客戶管理的聯絡人清單（姓名與信箱已模糊處理）"],
-      alt: "搜尋公司聯絡人的結果畫面，附 AI 公司摘要",
+      detailAlts: ["搜尋畫面（應客戶要求已模糊處理）", "名單管理畫面（應客戶要求已模糊處理）"],
+      alt: "開發工具的後台畫面，應客戶要求模糊處理、不公開介面",
     },
   },
   {
