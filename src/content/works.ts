@@ -91,8 +91,8 @@ export const WORKS: Work[] = [
       card: "/work/eagletrade/card.webp",
       hero: "/work/eagletrade/hero.webp",
       details: ["/work/eagletrade/detail-1.webp", "/work/eagletrade/detail-2.webp"],
-      detailAlts: ["搜尋畫面（已模糊處理）", "名單管理畫面（已模糊處理）"],
-      alt: "開發工具的後台畫面（已模糊處理）",
+      detailAlts: ["示意圖：在地圖上圈出地區，列出這區的公司和窗口", "示意圖：名單管理和自動排程"],
+      alt: "EagleTrade 後台示意圖：在地圖上圈出地區，找出這區的公司",
     },
   },
   {
