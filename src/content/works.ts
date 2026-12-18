@@ -91,8 +91,8 @@ export const WORKS: Work[] = [
       card: "/work/eagletrade/card.webp",
       hero: "/work/eagletrade/hero.webp",
       details: ["/work/eagletrade/detail-1.webp", "/work/eagletrade/detail-2.webp"],
-      detailAlts: ["搜尋畫面（應客戶要求已模糊處理）", "名單管理畫面（應客戶要求已模糊處理）"],
-      alt: "開發工具的後台畫面，應客戶要求模糊處理、不公開介面",
+      detailAlts: ["搜尋畫面（已模糊處理）", "名單管理畫面（已模糊處理）"],
+      alt: "開發工具的後台畫面（已模糊處理）",
     },
   },
   {
